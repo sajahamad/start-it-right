@@ -1,10 +1,14 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import CompareBar from '../components/CompareBar.jsx';
+import FilterPills from '../components/FilterPills.jsx';
 import MajorCard from '../components/MajorCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import majors from '../data/majors.json';
+import { formatArabicCount } from '../utils/format.js';
 import { filterMajors, getTracks, sortMajors } from '../utils/majors.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 const SORT_OPTIONS = [
   { value: 'gpa-desc', label: 'حسب معدل القبول (الأعلى أولاً)' },
@@ -14,23 +18,36 @@ const SORT_OPTIONS = [
 ];
 
 function Majors() {
-  const [search, setSearch] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  // نص البحث محفوظ بالرابط (?q=...) عشان البحث من الهيدر يعبّي الحقل، والرابط ينشارك
+  const search = searchParams.get('q') ?? '';
   const [track, setTrack] = useState('');
   const [sortKey, setSortKey] = useState('gpa-desc');
 
-  const tracks = useMemo(() => getTracks(majors), []);
+  function handleSearchChange(value) {
+    setSearchParams(value ? { q: value } : {}, { replace: true });
+  }
+
+  const trackOptions = useMemo(
+    () => [{ value: '', label: 'الكل' }, ...getTracks(majors).map((item) => ({ value: item, label: item }))],
+    [],
+  );
   const filtered = useMemo(() => {
     const matched = filterMajors(majors, { search, track });
     return sortMajors(matched, sortKey);
   }, [search, track, sortKey]);
 
   function resetFilters() {
-    setSearch('');
+    handleSearchChange('');
     setTrack('');
   }
 
   return (
     <>
+      <PageMeta
+        title="التخصصات الجامعية في غزة – معدلات القبول ومدة الدراسة"
+        description={`تصفح ${majors.length} تخصصًا جامعيًا في جامعات غزة مع معدلات القبول ومدة الدراسة ورسوم الساعة، وفلترها حسب فرعك في التوجيهي.`}
+      />
       <section className="px-6 py-16">
         <div className="mx-auto w-full max-w-6xl">
           <Reveal>
@@ -43,6 +60,7 @@ function Majors() {
 
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <select
+              aria-label="ترتيب النتائج"
               value={sortKey}
               onChange={(event) => setSortKey(event.target.value)}
               className="w-full rounded-lg border border-border bg-white px-4 py-2.5 text-sm text-ink outline-none focus:border-primary sm:w-auto"
@@ -56,42 +74,25 @@ function Majors() {
 
             <input
               type="search"
+              aria-label="ابحث عن تخصص"
               placeholder="دور باسم التخصص أو الكلية..."
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => handleSearchChange(event.target.value)}
               className="w-full rounded-lg border border-border bg-white px-4.5 py-3 text-ink outline-none focus:border-primary sm:min-w-70 sm:flex-1"
             />
           </div>
 
-          <div className="mb-4 flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => setTrack('')}
-              className={`rounded-full border px-4.5 py-2 font-semibold transition ${
-                track === ''
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-border bg-white text-ink hover:border-primary'
-              }`}
-            >
-              الكل
-            </button>
-            {tracks.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setTrack(item)}
-                className={`rounded-full border px-4.5 py-2 font-semibold transition ${
-                  track === item
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-border bg-white text-ink hover:border-primary'
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+          <FilterPills
+            label="فلترة حسب الفرع"
+            options={trackOptions}
+            value={track}
+            onChange={setTrack}
+            className="mb-4"
+          />
 
-          <p className="mb-8 text-sm text-muted">المعروض: {filtered.length} تخصصات</p>
+          <p className="mb-8 text-sm text-muted" aria-live="polite">
+            المعروض: {formatArabicCount(filtered.length, 'تخصص')}
+          </p>
 
           {filtered.length === 0 ? (
             <div className="py-10 text-center">

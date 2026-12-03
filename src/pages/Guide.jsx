@@ -11,6 +11,7 @@ import VideoCard from '../components/VideoCard.jsx';
 import faqItems from '../data/guideFaq.json';
 import guideSections from '../data/guide.json';
 import guideVideos from '../data/guideVideos.json';
+import PageMeta from '../components/PageMeta.jsx';
 
 const CARD_ORDER = ['time-management', 'before-start', 'online-study', 'gpa'];
 
@@ -28,12 +29,16 @@ function Guide() {
 
   return (
     <section className="px-6 py-16">
+      <PageMeta
+        title="دليل أول سنة جامعية"
+        description="نصائح عملية لأول سنة جامعة: إدارة الوقت، التعلم الإلكتروني، الحفاظ على المعدل، وأسئلة شائعة بيسألها طلاب السنة الأولى."
+      />
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <SectionHeader
             eyebrow="خطوتك الأولى نحو تجربة جامعية متوازنة وناجحة"
             title="الدليل الشامل لانطلاقة ذكية في الجامعة"
-            description="نصائح وإرشادات عملية ضمنت لمساعدتك على تنظيم وقتك وتحقيق التميز الأكاديمي منذ اليوم الأول."
+            description="نصائح وإرشادات عملية صُممت لمساعدتك على تنظيم وقتك وتحقيق التميز الأكاديمي منذ اليوم الأول."
           />
         </Reveal>
 
@@ -77,7 +82,7 @@ function Guide() {
           </div>
         </div>
 
-        <div className="mt-16">
+        <div id="faq" className="mt-16 scroll-mt-24">
           <Reveal>
             <h2 className="mb-6 text-2xl font-bold text-ink">أسئلة شائعة عن أول سنة جامعية</h2>
           </Reveal>

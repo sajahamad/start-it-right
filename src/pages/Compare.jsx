@@ -1,7 +1,11 @@
 import { Check, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import PageMeta from '../components/PageMeta.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
+import ApproxBadge from '../components/ApproxBadge.jsx';
+import RatesNote from '../components/RatesNote.jsx';
+import { formatEntryRates, formatFeeRange, formatRateSummary } from '../utils/format.js';
 import { useCompare } from '../context/CompareContext.jsx';
 import majors from '../data/majors.json';
 import {
@@ -10,7 +14,10 @@ import {
   getFeeRange,
   getMajorById,
   getMajorUniversities,
-  gpaSummary,
+  entryRates,
+  gpaBounds,
+  rateSummary,
+  trackLabel,
 } from '../utils/majors.js';
 
 const SUGGESTION_COUNT = 6;
@@ -18,11 +25,14 @@ const SUGGESTION_COUNT = 6;
 function CompareRow({ label, rowMajors, render }) {
   return (
     <tr>
-      <th className="min-w-35 whitespace-nowrap border-b border-border bg-surface px-4.5 py-4 text-right align-top text-sm text-ink">
+      <th
+        scope="row"
+        className="sticky right-0 z-1 min-w-28 border-b border-l border-border bg-surface px-3 py-4 text-right align-top text-sm text-ink sm:min-w-35 sm:whitespace-nowrap sm:border-l-0 sm:px-4.5"
+      >
         {label}
       </th>
       {rowMajors.map((major) => (
-        <td key={major.id} className="min-w-45 border-b border-border px-4.5 py-4 text-right align-top">
+        <td key={major.id} className="min-w-44 border-b border-border px-3 py-4 text-right align-top sm:min-w-45 sm:px-4.5">
           {render(major)}
         </td>
       ))}
@@ -35,25 +45,29 @@ function Compare() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [copyStatus, setCopyStatus] = useState('idle');
+  const [isHydrated, setIsHydrated] = useState(false);
 
-  // استيراد المقارنة من رابط مشارك (?ids=a,b,c) مرة وحدة لما تفتح الصفحة
+  // استيراد المقارنة من رابط مشارك (?ids=a,b,c) مرة وحدة لما تفتح الصفحة — الرابط بيغلب
+  // على الاختيار المحفوظ بالمتصفح، عشان فتح رابط مشارك أو F5 يعرض نفس المقارنة.
   useEffect(() => {
     const idsParam = searchParams.get('ids');
-    if (!idsParam) return;
-    const idsFromUrl = idsParam.split(',').filter((id) => getMajorById(majors, id));
+    const idsFromUrl = idsParam ? idsParam.split(',').filter((id) => getMajorById(majors, id)) : [];
     if (idsFromUrl.length > 0) setSelection(idsFromUrl);
+    setIsHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- قراءة لمرة وحدة عند فتح الصفحة بس
   }, []);
 
-  // خلي رابط الصفحة يعكس المقارنة الحالية دايماً عشان زر "مشاركة" ينسخ رابط صحيح
+  // خلي رابط الصفحة يعكس المقارنة الحالية دايماً عشان زر "مشاركة" ينسخ رابط صحيح.
+  // ما بنلمس الرابط قبل ما نقرأه أول مرة، وإلا بنمسح ?ids قبل ما يتطبق.
   useEffect(() => {
+    if (!isHydrated) return;
     if (selectedIds.length === 0) {
       if (searchParams.has('ids')) setSearchParams({}, { replace: true });
       return;
     }
     setSearchParams({ ids: selectedIds.join(',') }, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedIds]);
+  }, [selectedIds, isHydrated]);
 
   const selectedMajors = selectedIds.map((id) => getMajorById(majors, id)).filter(Boolean);
   const isFull = selectedIds.length >= maxSelection;
@@ -65,7 +79,7 @@ function Compare() {
 
   const bestGpaId =
     selectedMajors.length > 1
-      ? selectedMajors.reduce((best, m) => (gpaSummary(m).min > gpaSummary(best).min ? m : best)).id
+      ? selectedMajors.reduce((best, m) => (gpaBounds(m).max > gpaBounds(best).max ? m : best)).id
       : null;
   const shortestDurationId =
     selectedMajors.length > 1
@@ -82,7 +96,13 @@ function Compare() {
   const summaryLines = [];
   if (bestGpaId) {
     const major = getMajorById(majors, bestGpaId);
-    summaryLines.push(`أعلى معدل قبول مطلوب بين المقارنة: ${major.name} (${gpaSummary(major).min}%).`);
+    // الجامعة اللي فيها أعلى معدل لهاد التخصص، مع رقمي الطلاب والطالبات
+    const topEntry = major.admission.reduce((best, entry) =>
+      Math.max(...entryRates(entry)) > Math.max(...entryRates(best)) ? entry : best,
+    );
+    summaryLines.push(
+      `أعلى معدل قبول مطلوب بين المقارنة: ${major.name} (${formatEntryRates(topEntry)} بـ${topEntry.university}).`,
+    );
   }
   if (shortestDurationId) {
     const major = getMajorById(majors, shortestDurationId);
@@ -90,7 +110,7 @@ function Compare() {
   }
   if (cheapestFeeId) {
     const major = getMajorById(majors, cheapestFeeId);
-    summaryLines.push(`أقل رسوم ساعة معلنة: ${major.name} (${getFeeRange(major).min} دينار).`);
+    summaryLines.push(`أقل رسوم ساعة معلنة: ${major.name} (${formatFeeRange(getFeeRange(major))}).`);
   }
 
   function handleShare() {
@@ -105,6 +125,10 @@ function Compare() {
 
   return (
     <section className="px-6 py-16">
+      <PageMeta
+        title="قارن بين التخصصات الجامعية"
+        description="قارن لغاية 3 تخصصات جامعية جنب بعض: معدل القبول، مدة الدراسة، الجامعات، رسوم الساعة، وفرص العمل."
+      />
       <div className="mx-auto w-full max-w-6xl">
         <SectionHeader
           eyebrow="قارن بين تخصصات"
@@ -115,7 +139,6 @@ function Compare() {
         {selectedMajors.length > 0 && (
           <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {selectedMajors.map((major) => {
-              const { min, max } = gpaSummary(major);
               return (
                 <div key={major.id} className="relative rounded-2xl border border-border bg-white p-5 shadow-sm">
                   <button
@@ -127,15 +150,13 @@ function Compare() {
                     <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </button>
                   <span className="inline-flex rounded-full border border-border bg-surface px-3 py-1 text-xs font-bold text-ink">
-                    {major.track.join(' / ')}
+                    {trackLabel(major)}
                   </span>
                   <h3 className="mt-2.5 mb-1 pl-8 text-lg font-bold text-ink">{major.name}</h3>
                   <p className="m-0 text-sm text-muted">{major.faculty}</p>
                   <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-sm">
                     <span className="text-muted">{major.duration}</span>
-                    <span className="font-bold text-primary" dir="ltr">
-                      {min === max ? `${min}%` : `${min}% - ${max}%`}
-                    </span>
+                    <span className="font-bold text-primary">{formatRateSummary(rateSummary(major))}</span>
                   </div>
                 </div>
               );
@@ -146,7 +167,7 @@ function Compare() {
         <div className="mb-10 rounded-2xl border border-border bg-white p-5 print:hidden">
           <label htmlFor="compare-add" className="mb-2 block text-sm font-bold text-ink">
             {isFull
-              ? `توصلت للحد الأقصى (${maxSelection} تخصصات) — احذفي وحدة عشان تضيفي غيرها`
+              ? `وصلت للحد الأقصى (${maxSelection} تخصصات) — احذف واحد عشان تضيف غيره`
               : 'أضف تخصص للمقارنة'}
           </label>
           <input
@@ -186,8 +207,14 @@ function Compare() {
           </div>
         ) : (
           <>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-160 border-collapse rounded-2xl border border-border bg-white">
+            {selectedMajors.length > 1 && (
+              <p className="mb-2 text-xs text-muted sm:hidden">← اسحب الجدول لتشوف باقي التخصصات</p>
+            )}
+            <div className="overflow-x-auto rounded-2xl border border-border">
+              <table className="w-full border-collapse bg-white sm:min-w-160">
+                <caption className="sr-only">
+                  مقارنة بين {selectedMajors.map((major) => major.name).join('، ')}
+                </caption>
                 <tbody>
                   <CompareRow
                     label="التخصص"
@@ -198,7 +225,7 @@ function Compare() {
                       </Link>
                     )}
                   />
-                  <CompareRow label="الفرع" rowMajors={selectedMajors} render={(major) => major.track.join(' / ')} />
+                  <CompareRow label="الفرع" rowMajors={selectedMajors} render={(major) => trackLabel(major)} />
                   <CompareRow
                     label="مدة الدراسة"
                     rowMajors={selectedMajors}
@@ -209,16 +236,19 @@ function Compare() {
                     )}
                   />
                   <CompareRow
-                    label="معدل القبول التقريبي"
+                    label="معدل القبول"
                     rowMajors={selectedMajors}
-                    render={(major) => {
-                      const { min, max } = gpaSummary(major);
-                      return (
-                        <span dir="ltr" className={major.id === bestGpaId ? 'font-bold text-primary' : ''}>
-                          {min === max ? `${min}%` : `${min}% - ${max}%`}
-                        </span>
-                      );
-                    }}
+                    render={(major) => (
+                      <ul className={`flex flex-col gap-1.5 text-sm ${major.id === bestGpaId ? 'font-bold text-primary' : ''}`}>
+                        {major.admission.map((entry) => (
+                          <li key={entry.university}>
+                            <span className="block text-xs font-normal text-muted">{entry.university}</span>
+                            {formatEntryRates(entry)}
+                            {entry.verified === false && <ApproxBadge />}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   />
                   <CompareRow
                     label="أبرز الجامعات التي تطرحه"
@@ -234,15 +264,20 @@ function Compare() {
                   <CompareRow
                     label="رسوم الساعة الدراسية"
                     rowMajors={selectedMajors}
-                    render={(major) => {
-                      const range = getFeeRange(major);
-                      if (!range) return <span className="text-muted">غير متوفر</span>;
-                      return (
-                        <span dir="ltr" className={major.id === cheapestFeeId ? 'font-bold text-primary' : ''}>
-                          {range.min === range.max ? `${range.min} دينار` : `${range.min} - ${range.max} دينار`}
-                        </span>
-                      );
-                    }}
+                    render={(major) => (
+                      <ul className={`flex flex-col gap-1 text-sm ${major.id === cheapestFeeId ? 'font-bold text-primary' : ''}`}>
+                        {major.admission.map((entry) => (
+                          <li key={entry.university}>
+                            <span className="text-muted">{entry.university}:</span>{' '}
+                            {entry.feePerCreditHour != null ? (
+                              `${entry.feePerCreditHour} دينار`
+                            ) : (
+                              <span className="font-normal text-muted">غير متوفر</span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   />
                   <CompareRow
                     label="أبرز المسميات ومجالات العمل"
@@ -258,6 +293,7 @@ function Compare() {
                 </tbody>
               </table>
             </div>
+            <RatesNote entries={selectedMajors.flatMap((major) => major.admission)} />
 
             {summaryLines.length > 0 && (
               <div className="mt-6 rounded-2xl border border-border bg-surface p-5">

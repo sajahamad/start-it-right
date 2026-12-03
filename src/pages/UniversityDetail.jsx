@@ -1,30 +1,49 @@
+import { ExternalLink } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Button from '../components/Button.jsx';
 import CompareBar from '../components/CompareBar.jsx';
+import FilterPills from '../components/FilterPills.jsx';
 import MajorCard from '../components/MajorCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import majors from '../data/majors.json';
+import { formatArabicCount, formatGpaBounds } from '../utils/format.js';
 import { filterMajors } from '../utils/majors.js';
 import { getMajorsForUniversity, getUniversityById } from '../utils/universities.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 function UniversityDetail() {
   const { universityId } = useParams();
   const [search, setSearch] = useState('');
+  const [faculty, setFaculty] = useState('');
 
   const university = getUniversityById(majors, universityId);
   const universityMajors = useMemo(
     () => (university ? getMajorsForUniversity(majors, universityId) : []),
     [university, universityId],
   );
+  const facultyOptions = useMemo(() => {
+    const faculties = [...new Set(universityMajors.map((major) => major.faculty))].sort((a, b) =>
+      a.localeCompare(b, 'ar'),
+    );
+    return [{ value: '', label: 'كل الكليات' }, ...faculties.map((item) => ({ value: item, label: item }))];
+  }, [universityMajors]);
   const filtered = useMemo(
-    () => filterMajors(universityMajors, { search }),
-    [universityMajors, search],
+    () =>
+      filterMajors(universityMajors, { search }).filter((major) => !faculty || major.faculty === faculty),
+    [universityMajors, search, faculty],
   );
+  const officialLinks = university
+    ? [
+        { href: university.website, label: 'الموقع الرسمي' },
+        { href: university.admissionPortal, label: 'بوابة القبول والتسجيل' },
+      ].filter((link) => link.href)
+    : [];
 
   if (!university) {
     return (
       <section className="px-6 py-16">
+        <PageMeta title="الجامعة غير موجودة" noIndex />
         <div className="mx-auto w-full max-w-6xl py-10 text-center">
           <h2 className="mb-3 text-3xl font-bold text-ink">ما لقينا هاي الجامعة</h2>
           <p className="mb-6 text-muted">يمكن الرابط غلط.</p>
@@ -36,6 +55,10 @@ function UniversityDetail() {
 
   return (
     <>
+      <PageMeta
+        title={`${university.name} – التخصصات ومعدلات القبول`}
+        description={`${formatArabicCount(university.majorsCount, 'تخصص')} في ${university.name} بمعدلات قبول (${formatGpaBounds(university.gpaRange)}). ابحث وفلتر حسب الكلية.`}
+      />
       <section className="bg-surface px-6 py-12">
         <div className="mx-auto w-full max-w-6xl">
           <Link to="/universities" className="mb-4 inline-block text-sm text-muted hover:text-ink">
@@ -51,27 +74,47 @@ function UniversityDetail() {
               </div>
               <div className="rounded-2xl border border-border bg-white p-5">
                 <p className="mb-1 text-xs text-muted">مدى معدل القبول</p>
-                <p className="m-0 text-xl font-bold text-ink" dir="ltr">
-                  {university.gpaRange.min === university.gpaRange.max
-                    ? `${university.gpaRange.min}%`
-                    : `${university.gpaRange.min}% - ${university.gpaRange.max}%`}
-                </p>
+                <p className="m-0 text-xl font-bold text-ink">{formatGpaBounds(university.gpaRange)}</p>
               </div>
             </div>
           </Reveal>
+
+          {officialLinks.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {officialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-sm font-bold text-ink transition hover:border-primary"
+                >
+                  {link.label}
+                  <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       <section className="px-6 py-16">
         <div className="mx-auto w-full max-w-6xl">
-          <div className="mb-8">
+          <div className="mb-8 flex flex-col gap-4">
             <input
               type="search"
+              aria-label="ابحث عن تخصص بهاي الجامعة"
               placeholder="دور باسم التخصص أو الكلية بهاي الجامعة..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="w-full max-w-md rounded-lg border border-border bg-white px-4.5 py-3 text-ink outline-none focus:border-primary"
             />
+            {facultyOptions.length > 2 && (
+              <FilterPills label="فلترة حسب الكلية" options={facultyOptions} value={faculty} onChange={setFaculty} />
+            )}
+            <p className="m-0 text-sm text-muted" aria-live="polite">
+              المعروض: {formatArabicCount(filtered.length, 'تخصص')}
+            </p>
           </div>
 
           {universityMajors.length === 0 ? (
@@ -81,7 +124,10 @@ function UniversityDetail() {
               <p className="mb-4 text-muted">ما في تخصصات مطابقة لبحثك، جرب كلمة تانية.</p>
               <button
                 type="button"
-                onClick={() => setSearch('')}
+                onClick={() => {
+                  setSearch('');
+                  setFaculty('');
+                }}
                 className="rounded-lg border border-border bg-white px-5 py-2.5 font-semibold text-ink hover:border-primary"
               >
                 إعادة تعيين البحث

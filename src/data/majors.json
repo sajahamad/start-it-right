@@ -6,24 +6,31 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "6 سنوات + سنة امتياز",
+    "durationYears": 7,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 92,
-        "competitiveGpa": 93,
+        "minGpaMale": 92,
+        "minGpaFemale": 93,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 92,
-        "competitiveGpa": 93,
+        "minGpaMale": 92,
+        "minGpaFemale": 93,
         "year": 2026,
-        "verified": true,
-        "feePerCreditHour": 100
+        "verified": false,
+        "feePerCreditHour": 100,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وتذكر كميات كبيرة من المعلومات",
       "قدرة على التركيز لساعات طويلة",
@@ -45,7 +52,8 @@
       "pharmacy",
       "nursing",
       "dentistry"
-    ]
+    ],
+    "nameEn": "Medicine"
   },
   {
     "id": "pharmacy",
@@ -54,17 +62,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 30
+        "feePerCreditHour": 30,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة عالية بالتعامل مع الجرعات والأرقام",
       "حب الكيمياء والمختبرات",
@@ -85,7 +98,8 @@
       "medicine",
       "nursing",
       "pharmd"
-    ]
+    ],
+    "nameEn": "Pharmacy"
   },
   {
     "id": "pharmd",
@@ -94,17 +108,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "6 سنوات",
+    "durationYears": 6,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 82,
-        "competitiveGpa": 82,
+        "minGpaMale": 82,
+        "minGpaFemale": 82,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 40
+        "feePerCreditHour": 40,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة عالية بالتعامل مع الجرعات والأرقام",
       "مهارات تواصل سريري مع المرضى",
@@ -122,7 +141,8 @@
     "relatedMajors": [
       "pharmacy",
       "medicine"
-    ]
+    ],
+    "nameEn": "Doctor of Pharmacy (PharmD)"
   },
   {
     "id": "nursing",
@@ -132,40 +152,55 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 80,
+        "ratesByTrack": {
+          "علمي": 70,
+          "أدبي": 80
+        },
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة فلسطين",
-        "minGpa": 70,
-        "competitiveGpa": 80,
+        "ratesByTrack": {
+          "علمي": 70,
+          "أدبي": 80
+        },
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 80,
+        "minGpaMale": 70,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true,
-        "feePerCreditHour": 22
+        "verified": false,
+        "feePerCreditHour": 22,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تعاطف وصبر مع المرضى",
       "لياقة بدنية لتحمل الدوامات الطويلة",
@@ -185,7 +220,8 @@
       "medicine",
       "pharmacy",
       "nursing-diploma"
-    ]
+    ],
+    "nameEn": "Nursing"
   },
   {
     "id": "nursing-diploma",
@@ -195,17 +231,24 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 60,
+        "ratesByTrack": {
+          "علمي": 50,
+          "أدبي": 60
+        },
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تعاطف وصبر مع المرضى",
       "دقة بمتابعة العلامات الحيوية"
@@ -219,7 +262,8 @@
     ],
     "relatedMajors": [
       "nursing"
-    ]
+    ],
+    "nameEn": "Nursing Diploma"
   },
   {
     "id": "dentistry",
@@ -228,17 +272,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات + سنة امتياز",
+    "durationYears": 6,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 85,
-        "competitiveGpa": 85,
+        "minGpaMale": 85,
+        "minGpaFemale": 85,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 100
+        "feePerCreditHour": 100,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة يدوية دقيقة",
       "قدرة على التركيز بالتفاصيل الصغيرة",
@@ -258,7 +307,8 @@
       "medicine",
       "pharmacy",
       "dental-technician"
-    ]
+    ],
+    "nameEn": "Dentistry (Dental Surgery)"
   },
   {
     "id": "dental-technician",
@@ -267,17 +317,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "3 سنوات",
+    "durationYears": 3,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 35
+        "feePerCreditHour": 35,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة يدوية ودقة بالتفاصيل",
       "صبر بالعمل المخبري الطويل"
@@ -292,7 +347,8 @@
     "relatedMajors": [
       "dentistry",
       "dental-assistant-diploma"
-    ]
+    ],
+    "nameEn": "Dental Technology"
   },
   {
     "id": "dental-assistant-diploma",
@@ -301,17 +357,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة وتنظيم",
       "تعامل مريح مع المرضى"
@@ -326,7 +387,8 @@
     "relatedMajors": [
       "dentistry",
       "dental-technician"
-    ]
+    ],
+    "nameEn": "Dental Assistant Diploma"
   },
   {
     "id": "ai-engineering",
@@ -337,32 +399,41 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس قوي بالرياضيات والمنطق",
       "تفكير تحليلي",
@@ -381,7 +452,8 @@
       "computer-science",
       "computer-engineering",
       "software-engineering"
-    ]
+    ],
+    "nameEn": "Artificial Intelligence Engineering"
   },
   {
     "id": "computer-engineering",
@@ -392,32 +464,41 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأقصى",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير منطقي وحل مشكلات",
       "أساسيات رياضيات قوية",
@@ -436,7 +517,8 @@
       "computer-science",
       "ai-engineering",
       "smart-systems-engineering"
-    ]
+    ],
+    "nameEn": "Computer Engineering"
   },
   {
     "id": "computer-science",
@@ -448,32 +530,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير تحليلي ومنطقي",
       "قدرة على التعلم الذاتي المستمر",
@@ -492,7 +583,8 @@
       "computer-engineering",
       "software-development",
       "ai-engineering"
-    ]
+    ],
+    "nameEn": "Computer Science"
   },
   {
     "id": "business-administration",
@@ -500,35 +592,43 @@
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 13
+        "feePerCreditHour": 13,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تنظيم وإدارة وقت",
       "مهارات تواصل وعرض أفكار",
@@ -547,7 +647,8 @@
       "accounting",
       "management-information-systems",
       "law"
-    ]
+    ],
+    "nameEn": "Business Administration"
   },
   {
     "id": "business-administration-arabic-palestine",
@@ -557,17 +658,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تنظيم وإدارة وقت",
       "مهارات تواصل وعرض أفكار",
@@ -586,7 +692,8 @@
       "business-administration-english-palestine",
       "accounting-arabic-palestine",
       "business-administration"
-    ]
+    ],
+    "nameEn": "Business Administration (Arabic)"
   },
   {
     "id": "business-administration-english-palestine",
@@ -596,17 +703,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية بالمصطلحات الإدارية",
       "تنظيم وإدارة وقت",
@@ -625,7 +737,8 @@
       "business-administration-arabic-palestine",
       "accounting-english-palestine",
       "business-administration"
-    ]
+    ],
+    "nameEn": "Business Administration (English)"
   },
   {
     "id": "accounting",
@@ -633,35 +746,43 @@
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 13
+        "feePerCreditHour": 13,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالتعامل مع الأرقام",
       "تنظيم وترتيب",
@@ -679,7 +800,8 @@
     "relatedMajors": [
       "business-administration",
       "management-information-systems"
-    ]
+    ],
+    "nameEn": "Accounting"
   },
   {
     "id": "accounting-arabic-palestine",
@@ -689,17 +811,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالتعامل مع الأرقام",
       "تنظيم وترتيب",
@@ -718,7 +845,8 @@
       "accounting-english-palestine",
       "business-administration-arabic-palestine",
       "accounting"
-    ]
+    ],
+    "nameEn": "Accounting (Arabic)"
   },
   {
     "id": "accounting-english-palestine",
@@ -728,17 +856,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية بالمصطلحات المحاسبية",
       "دقة بالتعامل مع الأرقام",
@@ -757,7 +890,8 @@
       "accounting-arabic-palestine",
       "business-administration-english-palestine",
       "accounting"
-    ]
+    ],
+    "nameEn": "Accounting (English)"
   },
   {
     "id": "law",
@@ -767,17 +901,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 75,
-        "competitiveGpa": 75,
+        "minGpaMale": 75,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "قدرة قوية على الحفظ والفهم",
       "مهارة كتابة وصياغة",
@@ -796,7 +935,8 @@
       "law-and-it",
       "sharia-and-law",
       "business-administration"
-    ]
+    ],
+    "nameEn": "Law"
   },
   {
     "id": "english-literature",
@@ -806,24 +946,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "minGpaMale": 65,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة باللغة الإنجليزية",
       "مهارة كتابة وتعبير",
@@ -842,7 +989,8 @@
       "english-teaching",
       "english-education",
       "arabic-literature"
-    ]
+    ],
+    "nameEn": "English Language and Literature"
   },
   {
     "id": "arabic-education",
@@ -852,24 +1000,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "minGpaMale": 65,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب اللغة العربية وقواعدها",
       "مهارة شرح وتبسيط",
@@ -897,17 +1052,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 75,
+        "minGpaMale": 65,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية",
       "مهارة شرح وتبسيط",
@@ -933,35 +1093,43 @@
     "faculty": "كلية التربية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "minGpaMale": 65,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية",
       "مهارة إدارة صف",
@@ -978,7 +1146,8 @@
     "relatedMajors": [
       "english-education",
       "english-literature"
-    ]
+    ],
+    "nameEn": "English Language Teaching"
   },
   {
     "id": "history-education",
@@ -986,35 +1155,43 @@
     "faculty": "كلية التربية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة والتاريخ",
       "مهارة سرد وشرح",
@@ -1040,35 +1217,43 @@
     "faculty": "كلية التربية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة والخرائط",
       "مهارة شرح وتبسيط",
@@ -1095,24 +1280,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "minGpaMale": 65,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس قوي بالرياضيات",
       "مهارة شرح وتبسيط",
@@ -1142,32 +1334,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس قوي بالرياضيات",
       "مهارة إدارة صف",
@@ -1184,7 +1385,8 @@
     "relatedMajors": [
       "math-education-methods",
       "mathematics"
-    ]
+    ],
+    "nameEn": "Mathematics Teaching"
   },
   {
     "id": "chemistry-education",
@@ -1195,25 +1397,32 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس قوي بالكيمياء",
       "مهارة شرح وتبسيط",
@@ -1241,25 +1450,32 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس قوي بالفيزياء",
       "مهارة شرح وتبسيط",
@@ -1287,25 +1503,32 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس قوي بالأحياء",
       "مهارة شرح وتبسيط",
@@ -1334,32 +1557,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس علمي عام قوي",
       "مهارة شرح وتبسيط",
@@ -1377,7 +1609,8 @@
       "biology-education",
       "chemistry-education",
       "physics-education"
-    ]
+    ],
+    "nameEn": "Science Teaching"
   },
   {
     "id": "islamic-studies-education",
@@ -1387,24 +1620,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم للنصوص الدينية",
       "مهارة شرح وتبسيط",
@@ -1431,24 +1671,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إصغاء وتعاطف",
       "قدرة على كسب الثقة",
@@ -1465,7 +1712,8 @@
     "relatedMajors": [
       "sociology-social-work",
       "educational-guidance"
-    ]
+    ],
+    "nameEn": "Psychological Counseling"
   },
   {
     "id": "tech-applied-science-education",
@@ -1475,17 +1723,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فضول تقني",
       "مهارة شرح وتبسيط",
@@ -1510,43 +1763,53 @@
     "faculty": "كلية التربية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "صبر وحب التعامل مع الأطفال",
       "مهارة شرح وتبسيط",
@@ -1571,35 +1834,43 @@
     "faculty": "كلية التربية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة بالتاريخ والجغرافيا",
       "مهارة شرح وتبسيط",
@@ -1626,16 +1897,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إصغاء وتعاطف",
       "مهارة تواصل مع الطلاب وأولياء الأمور",
@@ -1652,35 +1928,42 @@
     "relatedMajors": [
       "psychological-counseling",
       "basic-stage-education"
-    ]
+    ],
+    "nameEn": "Educational Guidance"
   },
   {
     "id": "computer-education-methods",
-    "name": "الحاسوب وأساليب تدريسها",
+    "name": "الحاسوب وأساليب تدريسه",
     "faculty": "كلية التربية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساسيات حاسوب جيدة",
       "مهارة شرح وتبسيط",
@@ -1707,17 +1990,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة شرح وتبسيط",
       "لغة إنجليزية جيدة",
@@ -1744,16 +2032,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "صبر وحب التعليم",
       "مهارة تواصل مع الطلاب",
@@ -1780,17 +2073,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساسيات تقنية جيدة",
       "مهارة تصميم محتوى تعليمي",
@@ -1817,24 +2115,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة والأدب العربي",
       "مهارة كتابة وتعبير",
@@ -1852,7 +2157,8 @@
     "relatedMajors": [
       "arabic-education",
       "journalism"
-    ]
+    ],
+    "nameEn": "Arabic Language and Literature"
   },
   {
     "id": "french-language",
@@ -1862,17 +2168,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب تعلم اللغات",
       "مهارة نطق واستماع",
@@ -1890,7 +2201,8 @@
     "relatedMajors": [
       "english-literature",
       "arabic-literature"
-    ]
+    ],
+    "nameEn": "French Language"
   },
   {
     "id": "sociology-social-work",
@@ -1900,17 +2212,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إصغاء وتعاطف",
       "مهارة تواصل مع فئات مختلفة",
@@ -1928,7 +2245,8 @@
     "relatedMajors": [
       "psychological-counseling",
       "educational-guidance"
-    ]
+    ],
+    "nameEn": "Sociology and Social Work"
   },
   {
     "id": "history",
@@ -1938,24 +2256,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة والبحث",
       "مهارة تحليل مصادر ووثائق",
@@ -1973,7 +2298,8 @@
     "relatedMajors": [
       "history-education",
       "geography"
-    ]
+    ],
+    "nameEn": "History"
   },
   {
     "id": "geography",
@@ -1981,35 +2307,43 @@
     "faculty": "كلية الآداب والعلوم الإنسانية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة والخرائط",
       "مهارة تحليل بيانات مكانية",
@@ -2027,7 +2361,8 @@
     "relatedMajors": [
       "geography-education",
       "history"
-    ]
+    ],
+    "nameEn": "Geography"
   },
   {
     "id": "humanities-general",
@@ -2037,16 +2372,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حب القراءة والاطلاع",
       "مهارة كتابة وتعبير",
@@ -2074,17 +2414,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 60,
-        "competitiveGpa": 60,
+        "minGpaMale": 60,
+        "minGpaFemale": 60,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وإبداعي",
       "مهارة رسم أو تصميم رقمي",
@@ -2110,17 +2455,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "minGpaMale": 65,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وذوق بصري",
       "مهارة رسم تقني",
@@ -2137,7 +2487,8 @@
     "relatedMajors": [
       "architecture-engineering",
       "graphic-design"
-    ]
+    ],
+    "nameEn": "Interior Design"
   },
   {
     "id": "graphic-design",
@@ -2146,17 +2497,22 @@
     "track": [
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 75,
+        "minGpaMale": 65,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وإبداعي",
       "مهارة تصميم رقمي",
@@ -2173,7 +2529,8 @@
     "relatedMajors": [
       "digital-media",
       "web-mobile-multimedia"
-    ]
+    ],
+    "nameEn": "Graphic Design"
   },
   {
     "id": "physical-education",
@@ -2183,17 +2540,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 60,
-        "competitiveGpa": 60,
+        "minGpaMale": 60,
+        "minGpaFemale": 60,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لياقة بدنية جيدة",
       "روح قيادية بالتدريب",
@@ -2210,7 +2572,8 @@
     ],
     "relatedMajors": [
       "basic-stage-education"
-    ]
+    ],
+    "nameEn": "Physical Education"
   },
   {
     "id": "law-and-it",
@@ -2220,17 +2583,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 75,
-        "competitiveGpa": 75,
+        "minGpaMale": 75,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 13
+        "feePerCreditHour": 13,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "قدرة على الحفظ والفهم القانوني",
       "أساسيات تقنية جيدة",
@@ -2247,7 +2615,8 @@
     "relatedMajors": [
       "law",
       "computer-science"
-    ]
+    ],
+    "nameEn": "Law and Information Technology"
   },
   {
     "id": "sharia-advocacy-arbitration",
@@ -2257,17 +2626,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 75,
-        "competitiveGpa": 75,
+        "minGpaMale": 75,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 13
+        "feePerCreditHour": 13,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم للأحكام الشرعية",
       "مهارة كتابة وصياغة",
@@ -2293,17 +2667,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وهندسي",
       "مهارة رسم تقني ونمذجة رقمية",
@@ -2329,17 +2708,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فضول تقني",
       "تفكير منطقي بحل المشكلات",
@@ -2356,7 +2740,8 @@
     "relatedMajors": [
       "computer-science",
       "mobile-computing"
-    ]
+    ],
+    "nameEn": "Networks and Mobile Technology"
   },
   {
     "id": "applied-it",
@@ -2365,17 +2750,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فضول تقني",
       "قدرة على التعلم الذاتي",
@@ -2392,7 +2782,8 @@
     "relatedMajors": [
       "computer-science",
       "software-development"
-    ]
+    ],
+    "nameEn": "Applied Information Technology"
   },
   {
     "id": "web-mobile-multimedia",
@@ -2401,17 +2792,22 @@
     "track": [
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وتصميمي",
       "أساسيات تقنية جيدة",
@@ -2440,24 +2836,31 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير منطقي وحل مشكلات",
       "قدرة على التعلم الذاتي المستمر",
@@ -2475,7 +2878,8 @@
       "computer-science",
       "software-engineering",
       "web-computing"
-    ]
+    ],
+    "nameEn": "Software Development"
   },
   {
     "id": "web-computing",
@@ -2487,24 +2891,31 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير منطقي وحل مشكلات",
       "حس تصميمي بسيط",
@@ -2521,7 +2932,8 @@
     "relatedMajors": [
       "software-development",
       "computer-science"
-    ]
+    ],
+    "nameEn": "Web Computing"
   },
   {
     "id": "multimedia",
@@ -2529,35 +2941,45 @@
     "faculty": "كلية تكنولوجيا المعلومات",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "ratesByTrack": {
+          "علمي": 65,
+          "أدبي": 70
+        },
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 70,
+        "minGpaMale": 65,
+        "minGpaFemale": 70,
         "year": 2026,
-        "verified": true,
-        "feePerCreditHour": 25
+        "verified": false,
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وتصميمي",
       "أساسيات تقنية جيدة",
@@ -2574,7 +2996,8 @@
     "relatedMajors": [
       "web-mobile-multimedia",
       "digital-media"
-    ]
+    ],
+    "nameEn": "Multimedia"
   },
   {
     "id": "mobile-computing",
@@ -2585,24 +3008,31 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير منطقي وحل مشكلات",
       "فضول تقني",
@@ -2619,7 +3049,8 @@
     "relatedMajors": [
       "software-development",
       "network-mobile-tech"
-    ]
+    ],
+    "nameEn": "Mobile Computing"
   },
   {
     "id": "management-information-systems",
@@ -2629,25 +3060,32 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 70,
-        "competitiveGpa": 75,
+        "minGpaMale": 70,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 13
+        "feePerCreditHour": 13,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير تحليلي بالأنظمة والبيانات",
       "أساسيات تقنية جيدة",
@@ -2665,7 +3103,8 @@
       "accounting",
       "business-administration",
       "computer-science"
-    ]
+    ],
+    "nameEn": "Management Information Systems (MIS)"
   },
   {
     "id": "chemistry",
@@ -2677,32 +3116,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالعمل المخبري",
       "فهم قوي لمفاهيم الكيمياء",
@@ -2721,7 +3169,8 @@
       "biochemistry",
       "chemistry-education",
       "pharmacy"
-    ]
+    ],
+    "nameEn": "Chemistry"
   },
   {
     "id": "physics",
@@ -2733,32 +3182,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي قوي",
       "تفكير تحليلي ومنطقي",
@@ -2777,7 +3235,8 @@
       "mathematics",
       "physics-education",
       "computer-engineering"
-    ]
+    ],
+    "nameEn": "Physics"
   },
   {
     "id": "biology",
@@ -2789,32 +3248,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالعمل المخبري",
       "فهم قوي لمفاهيم الأحياء",
@@ -2833,7 +3301,8 @@
       "biotechnology",
       "medical-lab-sciences",
       "biology-education"
-    ]
+    ],
+    "nameEn": "Biology"
   },
   {
     "id": "mathematics",
@@ -2845,32 +3314,41 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 10
+        "feePerCreditHour": 10,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي قوي",
       "تفكير تحليلي ومنطقي",
@@ -2889,7 +3367,8 @@
       "physics",
       "math-teaching",
       "computer-science"
-    ]
+    ],
+    "nameEn": "Mathematics"
   },
   {
     "id": "earth-environmental-science",
@@ -2901,24 +3380,31 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فضول علمي بالطبيعة والبيئة",
       "دقة بالعمل الميداني والمخبري",
@@ -2936,7 +3422,8 @@
     "relatedMajors": [
       "biology",
       "chemistry"
-    ]
+    ],
+    "nameEn": "Earth and Environmental Sciences"
   },
   {
     "id": "biochemistry",
@@ -2948,24 +3435,31 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالعمل المخبري",
       "فهم قوي لمفاهيم الكيمياء والأحياء",
@@ -2983,7 +3477,8 @@
       "chemistry",
       "biotechnology",
       "medical-lab-sciences"
-    ]
+    ],
+    "nameEn": "Biochemistry"
   },
   {
     "id": "biotechnology",
@@ -2995,24 +3490,31 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالعمل المخبري",
       "فهم قوي لمفاهيم الأحياء والكيمياء",
@@ -3029,7 +3531,8 @@
     "relatedMajors": [
       "biology",
       "biochemistry"
-    ]
+    ],
+    "nameEn": "Biotechnology"
   },
   {
     "id": "medical-lab-sciences",
@@ -3039,32 +3542,41 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 75,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة عالية بالعمل المخبري",
       "قدرة على التركيز بالتفاصيل",
@@ -3082,7 +3594,8 @@
       "biology",
       "biochemistry",
       "nursing"
-    ]
+    ],
+    "nameEn": "Medical Laboratory Sciences"
   },
   {
     "id": "occupational-therapy",
@@ -3091,17 +3604,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "صبر وتعاطف مع المرضى",
       "مهارة تواصل جيدة",
@@ -3118,7 +3636,8 @@
     "relatedMajors": [
       "physical-therapy",
       "nursing"
-    ]
+    ],
+    "nameEn": "Occupational Therapy"
   },
   {
     "id": "physical-therapy",
@@ -3128,24 +3647,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لياقة بدنية جيدة",
       "صبر وتعاطف مع المرضى",
@@ -3162,7 +3688,8 @@
     "relatedMajors": [
       "occupational-therapy",
       "nursing"
-    ]
+    ],
+    "nameEn": "Physical Therapy (Physiotherapy)"
   },
   {
     "id": "optics",
@@ -3172,16 +3699,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالفحص والقياس",
       "مهارة تواصل مع المرضى",
@@ -3198,7 +3730,8 @@
     "relatedMajors": [
       "medical-lab-sciences",
       "nursing"
-    ]
+    ],
+    "nameEn": "Optometry"
   },
   {
     "id": "medical-imaging-tech",
@@ -3208,16 +3741,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بتشغيل الأجهزة الطبية",
       "قدرة على التركيز",
@@ -3234,7 +3772,8 @@
     "relatedMajors": [
       "medical-lab-sciences",
       "nursing"
-    ]
+    ],
+    "nameEn": "Medical Imaging Technology"
   },
   {
     "id": "clinical-nutrition",
@@ -3244,24 +3783,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فهم علمي بالتغذية وجسم الإنسان",
       "مهارة تواصل مع المرضى",
@@ -3278,7 +3824,8 @@
     "relatedMajors": [
       "health-nutrition",
       "nursing"
-    ]
+    ],
+    "nameEn": "Clinical Nutrition"
   },
   {
     "id": "health-nutrition",
@@ -3287,17 +3834,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فهم علمي بالتغذية وجسم الإنسان",
       "مهارة تواصل وتوعية",
@@ -3324,16 +3876,24 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 70,
-        "competitiveGpa": 80,
+        "ratesByTrack": {
+          "علمي": 70,
+          "أدبي": 80
+        },
+        "femaleOnly": true,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تخصص متاح للطالبات فقط حسب بيانات الجامعة الإسلامية",
       "صبر وتعاطف مع الحوامل والأمهات",
@@ -3350,7 +3910,8 @@
     "relatedMajors": [
       "nursing",
       "medicine"
-    ]
+    ],
+    "nameEn": "Midwifery"
   },
   {
     "id": "civil-engineering",
@@ -3361,32 +3922,41 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة فلسطين",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي وفيزيائي قوي",
       "دقة بالحسابات الإنشائية",
@@ -3403,7 +3973,8 @@
     "relatedMajors": [
       "architecture-engineering",
       "computer-engineering"
-    ]
+    ],
+    "nameEn": "Civil Engineering"
   },
   {
     "id": "architecture-engineering",
@@ -3414,32 +3985,41 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة فلسطين",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وهندسي",
       "مهارة رسم تقني ونمذجة",
@@ -3457,7 +4037,8 @@
       "civil-engineering",
       "interior-design",
       "digital-architecture-engineering"
-    ]
+    ],
+    "nameEn": "Architectural Engineering"
   },
   {
     "id": "industrial-engineering",
@@ -3468,24 +4049,31 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي قوي",
       "تفكير تحليلي بتحسين العمليات",
@@ -3502,7 +4090,8 @@
     "relatedMajors": [
       "mechanical-engineering",
       "electrical-engineering"
-    ]
+    ],
+    "nameEn": "Industrial Engineering"
   },
   {
     "id": "electrical-engineering",
@@ -3513,24 +4102,31 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي وفيزيائي قوي",
       "فهم للدارات الكهربائية",
@@ -3547,7 +4143,8 @@
     "relatedMajors": [
       "computer-engineering",
       "mechanical-engineering"
-    ]
+    ],
+    "nameEn": "Electrical Engineering"
   },
   {
     "id": "environmental-engineering",
@@ -3558,24 +4155,31 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي وعلمي قوي",
       "فهم لقضايا البيئة والاستدامة",
@@ -3592,7 +4196,8 @@
     "relatedMajors": [
       "civil-engineering",
       "earth-environmental-science"
-    ]
+    ],
+    "nameEn": "Environmental Engineering"
   },
   {
     "id": "mechanical-engineering",
@@ -3603,24 +4208,31 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي وفيزيائي قوي",
       "فهم ميكانيكي وتحليلي",
@@ -3637,7 +4249,8 @@
     "relatedMajors": [
       "industrial-engineering",
       "electrical-engineering"
-    ]
+    ],
+    "nameEn": "Mechanical Engineering"
   },
   {
     "id": "smart-systems-engineering",
@@ -3648,24 +4261,31 @@
       "أدبي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي وبرمجي قوي",
       "تفكير هندسي تحليلي",
@@ -3682,7 +4302,8 @@
     "relatedMajors": [
       "computer-engineering",
       "ai-engineering"
-    ]
+    ],
+    "nameEn": "Smart Systems Engineering"
   },
   {
     "id": "software-engineering",
@@ -3691,17 +4312,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير منطقي وحل مشكلات معقدة",
       "أساس رياضي قوي",
@@ -3719,7 +4345,8 @@
       "computer-science",
       "ai-engineering",
       "software-development"
-    ]
+    ],
+    "nameEn": "Software Engineering"
   },
   {
     "id": "economics-political-science",
@@ -3727,27 +4354,33 @@
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فهم تحليلي للأحداث الاقتصادية والسياسية",
       "مهارة كتابة وتحليل",
@@ -3764,7 +4397,8 @@
     "relatedMajors": [
       "business-administration",
       "digital-economy-fintech"
-    ]
+    ],
+    "nameEn": "Economics and Political Science"
   },
   {
     "id": "digital-economy-fintech",
@@ -3772,27 +4406,33 @@
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فهم مالي واقتصادي أساسي",
       "فضول تقني بالتكنولوجيا المالية",
@@ -3809,7 +4449,8 @@
     "relatedMajors": [
       "accounting",
       "economics-political-science"
-    ]
+    ],
+    "nameEn": "Digital Economy and FinTech"
   },
   {
     "id": "broadcasting",
@@ -3819,17 +4460,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة تواصل وإلقاء",
       "ثقة بالظهور أمام الكاميرا أو المايك",
@@ -3846,7 +4492,8 @@
     "relatedMajors": [
       "journalism",
       "public-relations"
-    ]
+    ],
+    "nameEn": "Radio and Television"
   },
   {
     "id": "public-relations",
@@ -3856,17 +4503,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة تواصل وبناء علاقات",
       "ثقة بالنفس بالتعامل مع الجمهور",
@@ -3883,7 +4535,8 @@
     "relatedMajors": [
       "digital-marketing",
       "broadcasting"
-    ]
+    ],
+    "nameEn": "Public Relations"
   },
   {
     "id": "journalism",
@@ -3893,24 +4546,31 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأقصى",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 12
+        "feePerCreditHour": 12,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة كتابة صحفية",
       "فضول وحس تحقيقي بالأخبار",
@@ -3928,7 +4588,8 @@
     "relatedMajors": [
       "digital-media",
       "arabic-literature"
-    ]
+    ],
+    "nameEn": "Journalism"
   },
   {
     "id": "digital-marketing",
@@ -3938,17 +4599,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس تسويقي وإبداعي",
       "أساسيات تقنية جيدة",
@@ -3965,7 +4631,8 @@
     "relatedMajors": [
       "digital-media",
       "public-relations"
-    ]
+    ],
+    "nameEn": "Digital Marketing"
   },
   {
     "id": "digital-media",
@@ -3973,28 +4640,34 @@
     "faculty": "كلية العلوم الرقمية",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس إعلامي وتصميمي",
       "أساسيات تقنية جيدة",
@@ -4012,7 +4685,8 @@
       "digital-marketing",
       "journalism",
       "graphic-design"
-    ]
+    ],
+    "nameEn": "Digital Media"
   },
   {
     "id": "it-diploma",
@@ -4022,16 +4696,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساسيات حاسوب وتسويق إلكتروني",
       "فضول تقني"
@@ -4046,7 +4725,8 @@
     "relatedMajors": [
       "digital-marketing",
       "applied-it"
-    ]
+    ],
+    "nameEn": "Information Technology Diploma"
   },
   {
     "id": "admin-legal-diploma",
@@ -4056,16 +4736,21 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تنظيم وترتيب",
       "دقة بالتعامل مع المستندات والأرقام"
@@ -4090,17 +4775,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس تسويقي وإبداعي",
       "أساسيات تقنية جيدة بمواقع ووسائل التواصل"
@@ -4116,7 +4806,8 @@
     "relatedMajors": [
       "digital-marketing",
       "it-diploma"
-    ]
+    ],
+    "nameEn": "E-Marketing Diploma"
   },
   {
     "id": "multimedia-diploma",
@@ -4126,17 +4817,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس تصميمي وفني",
       "أساسيات تقنية بالتصميم والمونتاج"
@@ -4152,7 +4848,8 @@
     "relatedMajors": [
       "multimedia",
       "digital-media"
-    ]
+    ],
+    "nameEn": "Multimedia Diploma"
   },
   {
     "id": "pr-marketing-diploma",
@@ -4162,17 +4859,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارات تواصل وعرض أفكار",
       "حس تسويقي",
@@ -4199,17 +4901,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالتعامل مع الأرقام",
       "أساسيات تقنية بالتعامل مع برامج محاسبة"
@@ -4225,7 +4932,8 @@
     "relatedMajors": [
       "accounting",
       "accounting-arabic-palestine"
-    ]
+    ],
+    "nameEn": "Computerized Accounting Diploma"
   },
   {
     "id": "office-management-diploma",
@@ -4235,17 +4943,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تنظيم وترتيب",
       "أساسيات تقنية ببرامج المكتب (Office)"
@@ -4271,17 +4984,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تنظيم وترتيب",
       "دقة بالتعامل مع سجلات المرضى",
@@ -4298,7 +5016,8 @@
     "relatedMajors": [
       "office-management-diploma",
       "nursing-diploma"
-    ]
+    ],
+    "nameEn": "Medical Secretary Diploma"
   },
   {
     "id": "legal-assistant-diploma",
@@ -4308,17 +5027,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "سنتين (دبلوم)",
+    "durationYears": 2,
     "admission": [
       {
         "university": "جامعة فلسطين",
-        "minGpa": 50,
-        "competitiveGpa": 50,
+        "minGpaMale": 50,
+        "minGpaFemale": 50,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تنظيم وترتيب المستندات",
       "دقة بالتفاصيل",
@@ -4335,7 +5059,8 @@
     "relatedMajors": [
       "admin-legal-diploma",
       "law"
-    ]
+    ],
+    "nameEn": "Legal Assistant Diploma"
   },
   {
     "id": "islamic-sharia",
@@ -4343,27 +5068,33 @@
     "faculty": "كلية الشريعة والقانون",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم للنصوص الشرعية",
       "تفكير تحليلي بالأحكام",
@@ -4382,7 +5113,8 @@
       "islamic-studies-education",
       "usul-al-din",
       "sharia-and-law"
-    ]
+    ],
+    "nameEn": "Islamic Sharia"
   },
   {
     "id": "sharia-and-law",
@@ -4393,24 +5125,31 @@
       "أدبي",
       "شرعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 75,
-        "competitiveGpa": 75,
+        "minGpaMale": 75,
+        "minGpaFemale": 75,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 75,
-        "competitiveGpa": 75,
+        "minGpaMale": 75,
+        "minGpaFemale": 75,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم للأحكام الشرعية والقانونية",
       "مهارة كتابة وصياغة",
@@ -4428,7 +5167,8 @@
       "law",
       "islamic-sharia",
       "sharia-advocacy-arbitration"
-    ]
+    ],
+    "nameEn": "Sharia and Law"
   },
   {
     "id": "usul-al-din",
@@ -4436,27 +5176,33 @@
     "faculty": "كلية أصول الدين",
     "track": [
       "علمي",
-      "أدبي",
-      "جميع الفروع"
+      "أدبي"
     ],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "الجامعة الإسلامية بغزة",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
-        "verified": true
+        "verified": true,
+        "source": "",
+        "updatedAt": ""
       },
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم للنصوص الدينية",
       "مهارة إلقاء وخطابة",
@@ -4484,17 +5230,22 @@
       "علمي",
       "أدبي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 80,
+        "minGpaMale": 70,
+        "minGpaFemale": 80,
         "year": 2026,
-        "verified": true,
-        "feePerCreditHour": 20
+        "verified": false,
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بمتابعة الحمل والولادة",
       "قدرة على اتخاذ قرار سريع بمواقف حرجة",
@@ -4520,17 +5271,22 @@
       "علمي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وهندسي",
       "فهم لتخطيط المدن والمساحات العامة",
@@ -4556,17 +5312,22 @@
       "علمي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس فني وذوق تصميمي",
       "مهارة رسم ونمذجة",
@@ -4592,17 +5353,22 @@
       "علمي",
       "صناعي"
     ],
+    "allBranches": false,
     "duration": "5 سنوات",
+    "durationYears": 5,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 80,
-        "competitiveGpa": 80,
+        "minGpaMale": 80,
+        "minGpaFemale": 80,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 28
+        "feePerCreditHour": 28,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس هندسي وفني",
       "فهم لمواد وأنظمة البناء الحديثة",
@@ -4625,20 +5391,23 @@
     "id": "sharia-fatwa-arbitration",
     "name": "الشريعة الإسلامية – فرعي فتوى وتحكيم",
     "faculty": "كلية الشريعة والقانون",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم عميق للأحكام الشرعية",
       "تفكير تحليلي بالنوازل الفقهية",
@@ -4664,17 +5433,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالفحص والقياس",
       "مهارة تواصل مع المرضى",
@@ -4690,7 +5464,8 @@
     ],
     "relatedMajors": [
       "physical-therapy"
-    ]
+    ],
+    "nameEn": "Optometry"
   },
   {
     "id": "medical-imaging",
@@ -4699,17 +5474,22 @@
     "track": [
       "علمي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 70,
-        "competitiveGpa": 70,
+        "minGpaMale": 70,
+        "minGpaFemale": 70,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة تقنية عالية",
       "فهم لتشريح جسم الإنسان",
@@ -4725,26 +5505,30 @@
     ],
     "relatedMajors": [
       "medical-lab-sciences"
-    ]
+    ],
+    "nameEn": "Medical Imaging Technology"
   },
   {
     "id": "dawah-media",
     "name": "برنامج الدعوة والإعلام",
     "faculty": "كلية أصول الدين",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 15
+        "feePerCreditHour": 15,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة إلقاء وخطابة",
       "حفظ وفهم للنصوص الدينية",
@@ -4766,20 +5550,23 @@
     "id": "journalism-media-azhar",
     "name": "الصحافة والإعلام/صحافة",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة كتابة صحفية",
       "فضول وحس تحقيقي بالأخبار",
@@ -4802,20 +5589,23 @@
     "id": "history-archaeology",
     "name": "برنامج التاريخ والآثار",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فضول معرفي وحب البحث التاريخي",
       "دقة بالتوثيق والتحليل",
@@ -4837,20 +5627,23 @@
     "id": "geography-gis",
     "name": "برنامج الجغرافيا فرعي نظم المعلومات الجغرافية",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فهم مكاني وتحليلي",
       "أساسيات تقنية بالخرائط الرقمية",
@@ -4866,26 +5659,30 @@
     ],
     "relatedMajors": [
       "geography"
-    ]
+    ],
+    "nameEn": "Geography - GIS"
   },
   {
     "id": "social-work",
     "name": "برنامج الخدمة الاجتماعية",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تعاطف وقدرة استماع",
       "مهارة تواصل وحل نزاعات",
@@ -4901,26 +5698,30 @@
     ],
     "relatedMajors": [
       "sociology-social-work"
-    ]
+    ],
+    "nameEn": "Social Work"
   },
   {
     "id": "pr-advertising-azhar",
     "name": "برنامج الصحافة والإعلام – فرعي العلاقات العامة والإعلان",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارات تواصل وعرض أفكار",
       "حس تسويقي وإبداعي",
@@ -4942,20 +5743,23 @@
     "id": "broadcast-tech",
     "name": "برنامج الصحافة والإعلام – فرعي تكنولوجيا الإذاعة والتلفزيون",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس إعلامي وتقني",
       "مهارة تحرير صوت وفيديو",
@@ -4978,20 +5782,23 @@
     "id": "english-language-azhar",
     "name": "برنامج اللغة الإنجليزية",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية بأربع المهارات",
       "حب القراءة والكتابة",
@@ -5008,26 +5815,30 @@
     "relatedMajors": [
       "english-literature",
       "english-translation"
-    ]
+    ],
+    "nameEn": "English Language"
   },
   {
     "id": "english-translation",
     "name": "برنامج اللغة الإنجليزية – فرعي الترجمة",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إتقان لغتين (عربي وإنجليزي)",
       "دقة لغوية عالية",
@@ -5043,26 +5854,30 @@
     ],
     "relatedMajors": [
       "english-language-azhar"
-    ]
+    ],
+    "nameEn": "English Language - Translation"
   },
   {
     "id": "english-journalism",
     "name": "برنامج اللغة الإنجليزية – فرعي صحافة وإعلام",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية",
       "مهارة كتابة صحفية بالإنجليزي",
@@ -5085,20 +5900,23 @@
     "id": "arabic-language-azhar",
     "name": "برنامج اللغة العربية",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إتقان قواعد اللغة العربية",
       "حب القراءة والكتابة",
@@ -5115,26 +5933,30 @@
     "relatedMajors": [
       "arabic-literature",
       "arabic-proofreading"
-    ]
+    ],
+    "nameEn": "Arabic Language"
   },
   {
     "id": "arabic-proofreading",
     "name": "برنامج اللغة العربية – فرعي التدقيق اللغوي",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة لغوية عالية جداً",
       "معرفة قواعدية عميقة",
@@ -5156,20 +5978,23 @@
     "id": "arabic-journalism",
     "name": "برنامج اللغة العربية – فرعي الصحافة",
     "faculty": "كلية الآداب",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "مهارة كتابة صحفية بالعربي",
       "فضول إخباري",
@@ -5192,20 +6017,23 @@
     "id": "accounting-it-track",
     "name": "المحاسبة فرعي تكنولوجيا المعلومات",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالتعامل مع الأرقام",
       "أساسيات تقنية ببرامج المحاسبة",
@@ -5228,20 +6056,23 @@
     "id": "business-administration-english-azhar",
     "name": "برنامج إدارة الأعمال (باللغة الإنجليزية)",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية بالمصطلحات الإدارية",
       "تنظيم وإدارة وقت",
@@ -5257,26 +6088,30 @@
     ],
     "relatedMajors": [
       "business-administration"
-    ]
+    ],
+    "nameEn": "Business Administration (English)"
   },
   {
     "id": "business-entrepreneurship-azhar",
     "name": "برنامج إدارة الأعمال / الريادة والابتكار",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إبداع وتفكير ريادي",
       "مهارات تواصل وعرض أفكار",
@@ -5298,20 +6133,23 @@
     "id": "economics-azhar",
     "name": "برنامج الاقتصاد",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تفكير تحليلي رقمي",
       "فهم للأسواق والسياسات الاقتصادية",
@@ -5328,26 +6166,30 @@
     "relatedMajors": [
       "economics-political-science",
       "digital-economy-fintech"
-    ]
+    ],
+    "nameEn": "Economics"
   },
   {
     "id": "marketing-ecommerce",
     "name": "برنامج التسويق والتجارة الإلكترونية",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حس تسويقي وإبداعي",
       "أساسيات تقنية بالتجارة الإلكترونية",
@@ -5363,26 +6205,30 @@
     ],
     "relatedMajors": [
       "digital-marketing"
-    ]
+    ],
+    "nameEn": "Marketing and E-Commerce"
   },
   {
     "id": "political-science-media",
     "name": "برنامج العلوم السياسية والإعلام",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "فهم تحليلي للأحداث السياسية",
       "مهارة كتابة وتحليل",
@@ -5405,20 +6251,23 @@
     "id": "financial-banking-sciences",
     "name": "برنامج العلوم المالية والمصرفية",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "دقة بالتعامل مع الأرقام",
       "فهم للأسواق المالية والمصرفية",
@@ -5435,26 +6284,30 @@
     "relatedMajors": [
       "accounting",
       "economics-azhar"
-    ]
+    ],
+    "nameEn": "Financial and Banking Sciences"
   },
   {
     "id": "accounting-english-azhar",
     "name": "برنامج المحاسبة (باللغة الإنجليزية)",
     "faculty": "كلية الاقتصاد والعلوم الإدارية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 25
+        "feePerCreditHour": 25,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "لغة إنجليزية قوية بالمصطلحات المحاسبية",
       "دقة بالتعامل مع الأرقام",
@@ -5470,26 +6323,30 @@
     ],
     "relatedMajors": [
       "accounting"
-    ]
+    ],
+    "nameEn": "Accounting (English)"
   },
   {
     "id": "psychological-counseling-guidance-azhar",
     "name": "برنامج الإرشاد النفسي والتوجيه التربوي",
     "faculty": "كلية التربية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "تعاطف وقدرة استماع",
       "مهارة تحليل سلوكي",
@@ -5512,20 +6369,23 @@
     "id": "islamic-education-teaching",
     "name": "برنامج تعليم التربية الإسلامية",
     "faculty": "كلية التربية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "حفظ وفهم للنصوص الدينية",
       "صبر وحب التعليم",
@@ -5547,20 +6407,23 @@
     "id": "arabic-teaching",
     "name": "برنامج تعليم اللغة العربية",
     "faculty": "كلية التربية",
-    "track": [
-      "جميع الفروع"
-    ],
+    "track": [],
+    "allBranches": true,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 18
+        "feePerCreditHour": 18,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "إتقان قواعد اللغة العربية",
       "صبر وحب التعليم",
@@ -5588,17 +6451,22 @@
       "صناعي",
       "زراعي"
     ],
+    "allBranches": false,
     "duration": "4 سنوات",
+    "durationYears": 4,
     "admission": [
       {
         "university": "جامعة الأزهر",
-        "minGpa": 65,
-        "competitiveGpa": 65,
+        "minGpaMale": 65,
+        "minGpaFemale": 65,
         "year": 2026,
         "verified": true,
-        "feePerCreditHour": 20
+        "feePerCreditHour": 20,
+        "source": "",
+        "updatedAt": ""
       }
     ],
+    "description": "",
     "skillsNeeded": [
       "أساس رياضي قوي جداً",
       "تفكير منطقي وخوارزمي",

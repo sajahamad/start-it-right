@@ -1,3 +1,5 @@
+import { entryRates } from './majors.js';
+
 const UNIVERSITY_SLUGS = {
   'الجامعة الإسلامية بغزة': 'iug',
   'جامعة الأزهر': 'azhar',
@@ -5,9 +7,20 @@ const UNIVERSITY_SLUGS = {
   'جامعة الأقصى': 'aqsa',
 };
 
-function slugFor(name) {
+// روابط رسمية لكل جامعة، بتنعرض بصفحة الجامعة بس لما تكون معبّاة.
+// TODO: عبّي رابط الموقع الرسمي وبوابة القبول والتسجيل لكل جامعة (بعد التأكد منها).
+const UNIVERSITY_LINKS = {
+  iug: { website: '', admissionPortal: '' },
+  azhar: { website: '', admissionPortal: '' },
+  palestine: { website: '', admissionPortal: '' },
+  aqsa: { website: '', admissionPortal: '' },
+};
+
+export function universitySlug(name) {
   return UNIVERSITY_SLUGS[name] ?? name;
 }
+
+const slugFor = universitySlug;
 
 export function getUniversities(majors) {
   const byName = new Map();
@@ -19,7 +32,7 @@ export function getUniversities(majors) {
       }
       const bucket = byName.get(entry.university);
       bucket.majorIds.add(major.id);
-      bucket.rates.push(entry.minGpa, entry.competitiveGpa);
+      bucket.rates.push(...entryRates(entry));
     }
   }
 
@@ -27,6 +40,8 @@ export function getUniversities(majors) {
     .map(({ name, majorIds, rates }) => ({
       id: slugFor(name),
       name,
+      website: UNIVERSITY_LINKS[slugFor(name)]?.website ?? '',
+      admissionPortal: UNIVERSITY_LINKS[slugFor(name)]?.admissionPortal ?? '',
       majorIds: [...majorIds],
       majorsCount: majorIds.size,
       gpaRange: { min: Math.min(...rates), max: Math.max(...rates) },

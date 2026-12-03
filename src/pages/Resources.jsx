@@ -2,10 +2,15 @@ import ContentIcon from '../components/ContentIcon.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import resourceGroups from '../data/resources.json';
+import PageMeta from '../components/PageMeta.jsx';
 
 function Resources() {
   return (
     <section className="px-6 py-16">
+      <PageMeta
+        title="مصادر تعلم قبل الجامعة"
+        description="دورات ومصادر تعلم مبوبة حسب المجال: برمجة، لغات، طب، تصميم، وإدارة أعمال — عشان تبلش قبل ما توصل الجامعة."
+      />
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <SectionHeader
@@ -32,10 +37,21 @@ function Resources() {
                     <a
                       href={item.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="flex h-full flex-col gap-2 rounded-2xl border border-border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                     >
-                      <span className="text-xs font-bold text-primary">{item.provider}</span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-primary">{item.provider}</span>
+                        {item.access && (
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                              item.access === 'مجاني' ? 'bg-success/10 text-success' : 'border border-border bg-surface text-ink'
+                            }`}
+                          >
+                            {item.access}
+                          </span>
+                        )}
+                      </div>
                       <h4 className="text-base font-bold text-ink">{item.title}</h4>
                       <p className="m-0 text-sm text-muted">{item.description}</p>
                     </a>

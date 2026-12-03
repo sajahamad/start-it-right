@@ -7,8 +7,10 @@
     python scripts/build_majors.py
 
 RAW: بيانات خام لكل جامعة كما وردت بمصدرها الرسمي (GPA_DATA.md بجذر المشروع).
-     كل صف: (اسم التخصص كما بيظهر بالموقع، الفرع، أقل معدل، أعلى معدل أو
-     None لو الرقمين متطابقين، رسوم الساعة بالدينار أو None لو مش متوفرة).
+     كل صف: (اسم التخصص كما بيظهر بالموقع، الفرع، معدل الطلاب، معدل الطالبات أو
+     None لو نفس معدل الطلاب، رسوم الساعة بالدينار أو None لو مش متوفرة).
+     لو المعدل بيختلف حسب الفرع (مش حسب الجنس)، الخانة التالتة بتكون dict
+     زي {'علمي': 70, 'أدبي': 80} والرابعة None — بتطلع بـ majors.json كـ ratesByTrack.
      الفرع بيكون '-' لما يكون التخصص متاح لفرعي علمي وأدبي معاً بنفس الجامعة.
 
 MAJORS: تعريف كل تخصص بيظهر بالموقع (id, name, faculty, duration, sources,
@@ -27,6 +29,7 @@ MAJORS: تعريف كل تخصص بيظهر بالموقع (id, name, faculty, d
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -41,6 +44,33 @@ UNIVERSITY_NAMES = {
 }
 
 ADMISSION_YEAR = 2026
+
+# تخصصات للطالبات فقط (حسب المصدر). الواجهة بتعرض "طالبات فقط" وما بتعرض معدل للطلاب.
+FEMALE_ONLY = {
+    ('iug', 'القبالة'),
+}
+
+# صفوف ما قدرنا نتأكد منها من GPA_DATA.md (بيانات الأزهر بـ RAW من مصدر أحدث مش موثّق
+# بالملف): مش واضح إذا الرقمين طلاب/طالبات ولا علمي/أدبي. بتطلع بـ verified: false
+# والواجهة بتعرض عليها "معدل تقريبي".
+# TODO: راجع هالصفوف مع مفتاح التنسيق الرسمي للأزهر وشيلها من هون بعد التأكد.
+UNVERIFIED = {
+    ('azhar', 'برنامج الطب البشري'),
+    ('azhar', 'برنامج التمريض'),
+    ('azhar', 'برنامج القبالة القانونية'),
+    ('azhar', 'برنامج الوسائط المتعددة'),
+}
+
+# مصدر بيانات القبول لكل جامعة (رابط إعلان/دليل القبول الرسمي) وتاريخ آخر تحديث (YYYY-MM-DD).
+# بتنضاف لكل عنصر admission تحت `source` و`updatedAt`، والواجهة بتعرضها تحت جدول القبول
+# بصفحة التخصص. لو فاضية، الواجهة بتعرض تنبيه "المعلومات تقريبية".
+# TODO: عبّي رابط الإعلان الرسمي وتاريخ التحديث لكل جامعة (ما في روابط موثّقة بـ GPA_DATA.md).
+ADMISSION_SOURCES = {
+    'aqsa': {'source': '', 'updatedAt': ''},
+    'iug': {'source': '', 'updatedAt': ''},
+    'palestine': {'source': '', 'updatedAt': ''},
+    'azhar': {'source': '', 'updatedAt': ''},
+}
 
 RAW = {
     'aqsa': [
@@ -86,7 +116,7 @@ RAW = {
     ('الفيزياء', '-', 65, None, 10),
     ('الأحياء', '-', 65, None, 10),
     ('الرياضيات', '-', 65, None, 10),
-    ('العلوم الطبية المخبرية', '-', 75, 80, 15),
+    ('العلوم الطبية المخبرية', '-', 80, 75, 15),
     ('العلاج الوظيفي', 'علمي', 70, None, 15),
     ('الإذاعة والتلفزيون', '-', 65, None, 12),
     ('العلاقات العامة', '-', 65, None, 12),
@@ -94,7 +124,7 @@ RAW = {
     ],
     'iug': [
     ('الطب البشري', 'علمي', 92, 93, None),
-    ('التمريض', '-', 70, 80, None),
+    ('التمريض', '-', {'علمي': 70, 'أدبي': 80}, None, None),
     ('هندسة الذكاء الاصطناعي', '-', 80, None, None),
     ('هندسة الحاسوب', '-', 80, None, None),
     ('علم الحاسوب', '-', 65, None, None),
@@ -119,7 +149,7 @@ RAW = {
     ('الجغرافيا', '-', 65, None, None),
     ('تطوير البرمجيات', '-', 65, None, None),
     ('حوسبة الويب', '-', 65, None, None),
-    ('الوسائط المتعددة', '-', 65, 70, None),
+    ('الوسائط المتعددة', '-', {'علمي': 65, 'أدبي': 70}, None, None),
     ('الحوسبة المتنقلة وتطبيقات الأجهزة الذكية', 'علمي', 65, None, None),
     ('الكيمياء', '-', 65, None, None),
     ('الفيزياء', '-', 65, None, None),
@@ -133,7 +163,7 @@ RAW = {
     ('البصريات', '-', 70, None, None),
     ('تقنيات التصوير الطبي', '-', 70, None, None),
     ('التغذية السريرية', '-', 70, None, None),
-    ('القبالة', '-', 70, 80, None),
+    ('القبالة', '-', {'علمي': 70, 'أدبي': 80}, None, None),
     ('الهندسة المدنية', '-', 80, None, None),
     ('الهندسة المعمارية', '-', 80, None, None),
     ('الهندسة الصناعية', '-', 80, None, None),
@@ -152,7 +182,7 @@ RAW = {
     ('دكتور طب وجراحة الفم والأسنان', 'علمي', 85, None, 100),
     ('دكتور صيدلي', 'علمي', 82, None, 40),
     ('الصيدلة', 'علمي', 80, None, 30),
-    ('التمريض', '-', 70, 80, 25),
+    ('التمريض', '-', {'علمي': 70, 'أدبي': 80}, None, 25),
     ('التغذية الصحية', 'علمي', 70, None, 20),
     ('هندسة البرمجيات', 'علمي', 80, None, 25),
     ('الذكاء الاصطناعي', 'علمي', 80, None, 25),
@@ -171,7 +201,7 @@ RAW = {
     ('المرحلة الأساسية', '-', 65, None, 15),
     ('تعليم المرحلة العليا/ اللغة الإنجليزية', '-', 65, None, 15),
     ('فني أسنان', 'علمي', 70, None, 35),
-    ('التمريض (دبلوم)', '-', 50, 60, 25),
+    ('التمريض (دبلوم)', '-', {'علمي': 50, 'أدبي': 60}, None, 25),
     ('مساعد طبيب أسنان', 'علمي', 50, None, 25),
     ('التسويق الالكتروني (دبلوم)', '-', 50, None, 20),
     ('الوسائط المتعددة (دبلوم)', '-', 50, None, 20),
@@ -674,7 +704,7 @@ MAJORS = [
     },
     {
         'id': 'computer-education-methods',
-        'name': 'الحاسوب وأساليب تدريسها',
+        'name': 'الحاسوب وأساليب تدريسه',
         'faculty': 'كلية التربية',
         'duration': '4 سنوات',
         'sources': [('iug', 'الحاسوب وأساليب تدريسها'), ('azhar', 'برنامج الحاسوب وأساليب تدريسها')],
@@ -1765,6 +1795,104 @@ MAJORS = [
     },
 ]
 
+# اسم إنجليزي اختياري لكل تخصص (للبحث بالإنجليزي). معبّى بس للتخصصات اللي ترجمتها
+# واضحة ومتعارف عليها؛ الباقي بيغيب الحقل عنه.
+NAME_EN = {
+    'medicine': 'Medicine',
+    'pharmacy': 'Pharmacy',
+    'pharmd': 'Doctor of Pharmacy (PharmD)',
+    'nursing': 'Nursing',
+    'nursing-diploma': 'Nursing Diploma',
+    'dentistry': 'Dentistry (Dental Surgery)',
+    'dental-technician': 'Dental Technology',
+    'dental-assistant-diploma': 'Dental Assistant Diploma',
+    'ai-engineering': 'Artificial Intelligence Engineering',
+    'computer-engineering': 'Computer Engineering',
+    'computer-science': 'Computer Science',
+    'business-administration': 'Business Administration',
+    'business-administration-arabic-palestine': 'Business Administration (Arabic)',
+    'business-administration-english-palestine': 'Business Administration (English)',
+    'accounting': 'Accounting',
+    'accounting-arabic-palestine': 'Accounting (Arabic)',
+    'accounting-english-palestine': 'Accounting (English)',
+    'law': 'Law',
+    'english-literature': 'English Language and Literature',
+    'english-teaching': 'English Language Teaching',
+    'math-teaching': 'Mathematics Teaching',
+    'science-teaching': 'Science Teaching',
+    'psychological-counseling': 'Psychological Counseling',
+    'educational-guidance': 'Educational Guidance',
+    'arabic-literature': 'Arabic Language and Literature',
+    'french-language': 'French Language',
+    'sociology-social-work': 'Sociology and Social Work',
+    'history': 'History',
+    'geography': 'Geography',
+    'interior-design': 'Interior Design',
+    'graphic-design': 'Graphic Design',
+    'physical-education': 'Physical Education',
+    'law-and-it': 'Law and Information Technology',
+    'network-mobile-tech': 'Networks and Mobile Technology',
+    'applied-it': 'Applied Information Technology',
+    'software-development': 'Software Development',
+    'web-computing': 'Web Computing',
+    'multimedia': 'Multimedia',
+    'mobile-computing': 'Mobile Computing',
+    'management-information-systems': 'Management Information Systems (MIS)',
+    'chemistry': 'Chemistry',
+    'physics': 'Physics',
+    'biology': 'Biology',
+    'mathematics': 'Mathematics',
+    'earth-environmental-science': 'Earth and Environmental Sciences',
+    'biochemistry': 'Biochemistry',
+    'biotechnology': 'Biotechnology',
+    'medical-lab-sciences': 'Medical Laboratory Sciences',
+    'occupational-therapy': 'Occupational Therapy',
+    'physical-therapy': 'Physical Therapy (Physiotherapy)',
+    'optics': 'Optometry',
+    'medical-imaging-tech': 'Medical Imaging Technology',
+    'clinical-nutrition': 'Clinical Nutrition',
+    'midwifery': 'Midwifery',
+    'civil-engineering': 'Civil Engineering',
+    'architecture-engineering': 'Architectural Engineering',
+    'industrial-engineering': 'Industrial Engineering',
+    'electrical-engineering': 'Electrical Engineering',
+    'environmental-engineering': 'Environmental Engineering',
+    'mechanical-engineering': 'Mechanical Engineering',
+    'smart-systems-engineering': 'Smart Systems Engineering',
+    'software-engineering': 'Software Engineering',
+    'economics-political-science': 'Economics and Political Science',
+    'digital-economy-fintech': 'Digital Economy and FinTech',
+    'broadcasting': 'Radio and Television',
+    'public-relations': 'Public Relations',
+    'journalism': 'Journalism',
+    'digital-marketing': 'Digital Marketing',
+    'digital-media': 'Digital Media',
+    'it-diploma': 'Information Technology Diploma',
+    'e-marketing-diploma': 'E-Marketing Diploma',
+    'multimedia-diploma': 'Multimedia Diploma',
+    'computerized-accounting-diploma': 'Computerized Accounting Diploma',
+    'medical-secretary-diploma': 'Medical Secretary Diploma',
+    'legal-assistant-diploma': 'Legal Assistant Diploma',
+    'islamic-sharia': 'Islamic Sharia',
+    'sharia-and-law': 'Sharia and Law',
+    'optometry': 'Optometry',
+    'medical-imaging': 'Medical Imaging Technology',
+    'social-work': 'Social Work',
+    'english-language-azhar': 'English Language',
+    'english-translation': 'English Language - Translation',
+    'arabic-language-azhar': 'Arabic Language',
+    'economics-azhar': 'Economics',
+    'marketing-ecommerce': 'Marketing and E-Commerce',
+    'financial-banking-sciences': 'Financial and Banking Sciences',
+    'accounting-english-azhar': 'Accounting (English)',
+    'business-administration-english-azhar': 'Business Administration (English)',
+    'geography-gis': 'Geography - GIS',
+}
+
+# فقرة "شو يعني هاد التخصص" بصفحة التفاصيل. بتنعرض بس لو مش فاضية.
+# TODO: اكتب وصف قصير (2-3 جمل) لكل تخصص من مصدر موثوق، بنفس لهجة الموقع.
+DESCRIPTIONS = {}
+
 def _find_raw_row(uni_key, name):
     for row in RAW[uni_key]:
         if row[0] == name:
@@ -1776,41 +1904,69 @@ def _find_raw_row(uni_key, name):
 # ترتيب العرض الموحّد للفروع بمصفوفة track بكل تخصص. '-' و'علمي-أدبي' بقيم RAW
 # لسا بيعنوا "علمي وأدبي مع بعض" (الحالة الأكثر شيوعاً بأقصى/الإسلامية/فلسطين).
 # فروع تانية (صناعي، زراعي، شرعي) بتتفكّ من نص مفصول بـ"،" (زي بيانات الأزهر
-# الجديدة اللي بتسمح بأكتر من فرعين). "جميع الفروع" بتضل نص حرفي واحد بدون
-# تفكيك لأنه ما عندنا قائمة رسمية مؤكدة بكل الفروع المقصودة فيها.
-TRACK_DISPLAY_ORDER = ('علمي', 'أدبي', 'صناعي', 'زراعي', 'شرعي', 'جميع الفروع')
+# الجديدة اللي بتسمح بأكتر من فرعين). "جميع الفروع" ما بتنضاف لـ track، بدلها
+# التخصص بياخد `allBranches: true` والواجهة بتعرضه تحت أي فرع بيختاره الطالب.
+TRACK_DISPLAY_ORDER = ('علمي', 'أدبي', 'صناعي', 'زراعي', 'شرعي')
+ALL_BRANCHES = 'جميع الفروع'
 
 
 def _parse_tracks(track):
     if track in ('-', 'علمي-أدبي'):
         return ['علمي', 'أدبي']
-    if track == 'جميع الفروع':
-        return ['جميع الفروع']
+    if track == ALL_BRANCHES:
+        return []
     return [t.strip() for t in track.split('،') if t.strip()]
+
+
+def _duration_years(duration):
+    """قيمة رقمية لمدة الدراسة عشان الترتيب (النص الأصلي بيضل للعرض).
+
+    "سنتين (دبلوم)" = 2. "N سنوات + سنة امتياز" = N + 1 لأنه سنة الامتياز جزء
+    إلزامي من مدة الدراسة قبل مزاولة المهنة (الطب البشري = 7، طب الأسنان = 6).
+    """
+    if duration.startswith('سنتين'):
+        return 2
+    match = re.match(r'(\d+)', duration)
+    if not match:
+        raise ValueError(f"مدة دراسة مش مفهومة: {duration}")
+    years = int(match.group(1))
+    if 'امتياز' in duration:
+        years += 1
+    return years
 
 
 def build_admission(sources):
     """يبني مصفوفة admission وقائمة الفروع الموحدة لتخصص معين من مصادره الخام."""
     admission = []
     tracks = set()
+    all_branches = False
 
     for uni_key, raw_name in sources:
-        _, track, min_gpa, competitive_gpa, fee = _find_raw_row(uni_key, raw_name)
+        _, track, male_gpa, female_gpa, fee = _find_raw_row(uni_key, raw_name)
         tracks.update(_parse_tracks(track))
+        if track == ALL_BRANCHES:
+            all_branches = True
 
-        entry = {
-            'university': UNIVERSITY_NAMES[uni_key],
-            'minGpa': min_gpa,
-            'competitiveGpa': competitive_gpa if competitive_gpa is not None else min_gpa,
-            'year': ADMISSION_YEAR,
-            'verified': True,
-        }
+        entry = {'university': UNIVERSITY_NAMES[uni_key]}
+        if isinstance(male_gpa, dict):
+            # المعدل حسب الفرع ونفسه للطلاب والطالبات
+            entry['ratesByTrack'] = {t: male_gpa[t] for t in TRACK_DISPLAY_ORDER if t in male_gpa}
+            tracks.update(male_gpa.keys())
+        else:
+            entry['minGpaMale'] = male_gpa
+            entry['minGpaFemale'] = female_gpa if female_gpa is not None else male_gpa
+        if (uni_key, raw_name) in FEMALE_ONLY:
+            entry['femaleOnly'] = True
+        entry['year'] = ADMISSION_YEAR
+        entry['verified'] = (uni_key, raw_name) not in UNVERIFIED
         if fee is not None:
             entry['feePerCreditHour'] = fee
+        entry['source'] = ADMISSION_SOURCES[uni_key]['source']
+        entry['updatedAt'] = ADMISSION_SOURCES[uni_key]['updatedAt']
         admission.append(entry)
 
     ordered_tracks = [t for t in TRACK_DISPLAY_ORDER if t in tracks]
-    return admission, ordered_tracks
+    return admission, ordered_tracks, all_branches
 
 
 def build():
@@ -1822,8 +1978,8 @@ def build():
             raise ValueError(f"id مكرر: {major['id']}")
         seen_ids.add(major['id'])
 
-        admission, track = build_admission(major['sources'])
-        if not track:
+        admission, track, all_branches = build_admission(major['sources'])
+        if not track and not all_branches:
             raise ValueError(f"تخصص بدون فرع: {major['id']}")
 
         entry = {
@@ -1831,8 +1987,11 @@ def build():
             'name': major['name'],
             'faculty': major['faculty'],
             'track': track,
+            'allBranches': all_branches,
             'duration': major['duration'],
+            'durationYears': _duration_years(major['duration']),
             'admission': admission,
+            'description': DESCRIPTIONS.get(major['id'], ''),
             'skillsNeeded': major['skillsNeeded'],
             'skillsToLearnNow': major['skillsToLearnNow'],
             'careers': major['careers'],
@@ -1844,7 +2003,18 @@ def build():
         for optional_key in ('difficultyScore', 'marketDemand', 'coreSubjects'):
             if optional_key in major:
                 entry[optional_key] = major[optional_key]
+        if major['id'] in NAME_EN:
+            entry['nameEn'] = NAME_EN[major['id']]
         result.append(entry)
+
+    raw_keys = {(uni, row[0]) for uni, rows in RAW.items() for row in rows}
+    missing = (FEMALE_ONLY | UNVERIFIED) - raw_keys
+    if missing:
+        raise ValueError(f"صفوف بـ FEMALE_ONLY/UNVERIFIED مش موجودة بـ RAW: {sorted(missing)}")
+
+    unknown = (set(NAME_EN) | set(DESCRIPTIONS)) - seen_ids
+    if unknown:
+        raise ValueError(f"مفاتيح NAME_EN/DESCRIPTIONS لتخصصات مش موجودة: {sorted(unknown)}")
 
     out_path = Path(__file__).resolve().parent.parent / 'src' / 'data' / 'majors.json'
     out_path.write_text(

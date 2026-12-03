@@ -4,7 +4,7 @@ const CONTACT_LINKEDIN = 'https://www.linkedin.com/in/saja-hamad-dev';
 
 const quickLinks = [
   { to: '/majors', label: 'التخصصات' },
-  { to: '/universities', label: 'الجامعات الشريكة' },
+  { to: '/universities', label: 'الجامعات' },
   { to: '/compare', label: 'قارن بين تخصصات' },
   { to: '/guide', label: 'دليل أول سنة' },
   { to: '/resources', label: 'مصادر مجانية' },
@@ -25,7 +25,7 @@ function LinkedInIcon() {
 
 function Footer() {
   return (
-    <footer className="mt-16 bg-ink text-white/85 print:hidden">
+    <footer className="bg-ink text-white/85 print:hidden">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="mb-2 text-xl font-extrabold text-white">
@@ -51,7 +51,7 @@ function Footer() {
         <div>
           <h3 className="mb-4 text-sm font-bold text-white">الدعم والمساعدة</h3>
           <nav className="flex flex-col gap-2.5">
-            <Link to="/guide" className="text-sm text-white/75 hover:text-primary">
+            <Link to="/guide#faq" className="text-sm text-white/75 hover:text-primary">
               الأسئلة الشائعة
             </Link>
             <a

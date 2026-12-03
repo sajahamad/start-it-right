@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import { canObserveIntersections, prefersReducedMotion } from '../utils/motion.js';
+
+// لو "تقليل الحركة" مفعّل أو المتصفح ما بيدعم IntersectionObserver، المحتوى بيظهر فوراً
+function shouldShowImmediately() {
+  return prefersReducedMotion() || !canObserveIntersections();
+}
 
 function Reveal({ children, delay = 0, className = '' }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(shouldShowImmediately);
   const ref = useRef(null);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || isVisible) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -19,7 +25,7 @@ function Reveal({ children, delay = 0, className = '' }) {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [isVisible]);
 
   return (
     <div

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { canObserveIntersections, prefersReducedMotion } from '../utils/motion.js';
 import ContentIcon from './ContentIcon.jsx';
 
 const ANIMATION_DURATION_MS = 1300;
@@ -8,8 +9,10 @@ function easeOutCubic(t) {
 }
 
 function StatCard({ value, suffix = '', label, icon }) {
-  const [displayValue, setDisplayValue] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  // مع "تقليل الحركة" أو بدون IntersectionObserver بنعرض الرقم النهائي فوراً بدل العدّاد
+  const [skipAnimation] = useState(() => prefersReducedMotion() || !canObserveIntersections());
+  const [displayValue, setDisplayValue] = useState(skipAnimation ? value : 0);
+  const [hasAnimated, setHasAnimated] = useState(skipAnimation);
   const cardRef = useRef(null);
 
   useEffect(() => {
@@ -30,7 +33,7 @@ function StatCard({ value, suffix = '', label, icon }) {
   }, [hasAnimated]);
 
   useEffect(() => {
-    if (!hasAnimated) return;
+    if (!hasAnimated || skipAnimation) return undefined;
 
     let frameId;
     const startTime = performance.now();
@@ -45,7 +48,7 @@ function StatCard({ value, suffix = '', label, icon }) {
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [hasAnimated, value]);
+  }, [hasAnimated, skipAnimation, value]);
 
   return (
     <div
@@ -55,11 +58,17 @@ function StatCard({ value, suffix = '', label, icon }) {
       <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
         <ContentIcon name={icon} className="h-6 w-6" />
       </span>
-      <p className="mb-1 text-2xl font-extrabold text-ink" dir="ltr">
+      <p className="mb-1 text-2xl font-extrabold text-ink" dir="ltr" aria-hidden="true">
         {displayValue}
         {suffix}
       </p>
-      <p className="m-0 text-sm text-muted">{label}</p>
+      <p className="m-0 text-sm text-muted">
+        <span className="sr-only">
+          {value}
+          {suffix}{' '}
+        </span>
+        {label}
+      </p>
     </div>
   );
 }

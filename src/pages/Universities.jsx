@@ -2,18 +2,24 @@ import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import majors from '../data/majors.json';
+import { formatGpaBounds } from '../utils/format.js';
 import { getUniversities } from '../utils/universities.js';
+import PageMeta from '../components/PageMeta.jsx';
 
 function Universities() {
   const universities = getUniversities(majors);
 
   return (
     <section className="px-6 py-16">
+      <PageMeta
+        title="الجامعات في غزة – التخصصات ومعدلات القبول"
+        description="الجامعة الإسلامية، الأزهر، فلسطين، والأقصى: شوف كل التخصصات المتوفرة بكل جامعة في غزة ومدى معدلات القبول فيها."
+      />
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <SectionHeader
             eyebrow="الجامعات"
-            title="الجامعات الشريكة"
+            title="الجامعات في غزة"
             description="تصفح الجامعات وشوف كل التخصصات المتوفرة فيها ومعدلات القبول."
           />
         </Reveal>
@@ -33,11 +39,7 @@ function Universities() {
                   </div>
                   <div>
                     <dt className="mb-1 text-xs text-muted">مدى معدل القبول</dt>
-                    <dd className="m-0 text-right text-[15px] font-bold text-ink" dir="ltr">
-                      {university.gpaRange.min === university.gpaRange.max
-                        ? `${university.gpaRange.min}%`
-                        : `${university.gpaRange.min}% - ${university.gpaRange.max}%`}
-                    </dd>
+                    <dd className="m-0 text-[15px] font-bold text-ink">{formatGpaBounds(university.gpaRange)}</dd>
                   </div>
                 </dl>
               </Link>

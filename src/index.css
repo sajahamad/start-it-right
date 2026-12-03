@@ -10,3 +10,24 @@
   --color-success: #16a34a;
   --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
 }
+
+/* إمكانية الوصول: إطار تركيز واضح لكل العناصر التفاعلية عند التنقل بالكيبورد */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* إيقاف الحركات للي مفعّلين "تقليل الحركة" بالنظام */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

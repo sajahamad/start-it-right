@@ -1,31 +1,55 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import hero1024 from '../assets/hero-1024.webp';
+import hero1400 from '../assets/hero-1400.webp';
+import hero640 from '../assets/hero-640.webp';
 import heroImg from '../assets/جامعة.jpg';
 import Button from '../components/Button.jsx';
 import FeatureCard from '../components/FeatureCard.jsx';
+import FilterPills from '../components/FilterPills.jsx';
 import MajorCard from '../components/MajorCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import StatCard from '../components/StatCard.jsx';
 import homeData from '../data/home.json';
 import majors from '../data/majors.json';
+import resourceGroups from '../data/resources.json';
+import { formatArabicCount } from '../utils/format.js';
 import { filterMajors, getTracks } from '../utils/majors.js';
 import { getUniversities } from '../utils/universities.js';
+import PageMeta from '../components/PageMeta.jsx';
+
+const resourcesCount = resourceGroups.reduce((total, group) => total + group.items.length, 0);
 
 function Home() {
   const [track, setTrack] = useState('');
-  const tracks = useMemo(() => getTracks(majors), []);
+  const trackOptions = useMemo(
+    () => [{ value: '', label: 'الكل' }, ...getTracks(majors).map((item) => ({ value: item, label: item }))],
+    [],
+  );
   const universities = useMemo(() => getUniversities(majors), []);
   const previewMajors = useMemo(() => filterMajors(majors, { track }).slice(0, 3), [track]);
 
   return (
     <>
+      <PageMeta description="ابدأها صح: منصة بتساعد طلاب التوجيهي في غزة يختاروا تخصصهم الجامعي، يعرفوا معدلات القبول ورسوم الساعة، ويبلشوا أول سنة جامعة صح." />
       <section className="relative mt-3 h-120 w-full overflow-hidden rounded-t-2xl text-white sm:h-130 md:h-137.5">
-        <img
-          src={heroImg}
-          alt="بوابات جامعات فلسطين"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={`${hero640} 640w, ${hero1024} 1024w, ${hero1400} 1400w`}
+            sizes="100vw"
+          />
+          <img
+            src={heroImg}
+            alt="بوابات جامعات فلسطين"
+            width="1400"
+            height="1000"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
         <div className="absolute inset-0 bg-linear-to-t from-ink/85 to-ink/45" />
 
         <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
@@ -52,13 +76,13 @@ function Home() {
       <section className="px-6 py-10">
         <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-5 sm:grid-cols-3">
           <Reveal delay={0}>
-            <StatCard value={100} suffix="%" label="مصادر ومعلومات مجانية" icon="book" />
+            <StatCard value={resourcesCount} label="مصدر تعلّم مختار" icon="book" />
           </Reveal>
           <Reveal delay={100}>
-            <StatCard value={universities.length} label="جامعات شريكة" icon="building" />
+            <StatCard value={universities.length} label="جامعات في غزة" icon="building" />
           </Reveal>
           <Reveal delay={200}>
-            <StatCard value={majors.length} suffix="+" label="تخصص جامعي" icon="graduation-cap" />
+            <StatCard value={majors.length} label="تخصص جامعي" icon="graduation-cap" />
           </Reveal>
         </div>
       </section>
@@ -100,33 +124,14 @@ function Home() {
             />
           </Reveal>
 
-          <div className="mb-8 flex flex-wrap justify-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setTrack('')}
-              className={`rounded-full border px-4.5 py-2 font-semibold transition ${
-                track === ''
-                  ? 'border-primary bg-primary text-white'
-                  : 'border-border bg-white text-ink hover:border-primary'
-              }`}
-            >
-              الكل
-            </button>
-            {tracks.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setTrack(item)}
-                className={`rounded-full border px-4.5 py-2 font-semibold transition ${
-                  track === item
-                    ? 'border-primary bg-primary text-white'
-                    : 'border-border bg-white text-ink hover:border-primary'
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
+          <FilterPills
+            label="فلترة حسب الفرع"
+            options={trackOptions}
+            value={track}
+            onChange={setTrack}
+            centered
+            className="mb-8"
+          />
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {previewMajors.map((major, index) => (
@@ -138,7 +143,7 @@ function Home() {
 
           <div className="mt-10 text-center">
             <Link to="/majors" className="font-bold text-primary hover:underline">
-              عرض جميع التخصصات المتاحة (+{majors.length} تخصص) ←
+              عرض جميع التخصصات المتاحة ({formatArabicCount(majors.length, 'تخصص')}) ←
             </Link>
           </div>
         </div>

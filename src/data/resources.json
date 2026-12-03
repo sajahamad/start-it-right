@@ -20,7 +20,7 @@
         "title": "قناة Elzero Web School",
         "provider": "يوتيوب - عربي",
         "url": "https://www.youtube.com/@ElzeroWebSchool",
-        "description": "شرح عربي مبسط لتطوير الويب من الصفر، مناسب لمين ما عندوش خلفية برمجية."
+        "description": "شرح عربي مبسط لتطوير الويب من الصفر، مناسب لمين ما عنده خلفية برمجية."
       },
       {
         "title": "دورات برمجة على رواق",
@@ -70,7 +70,8 @@
         "title": "Osmosis",
         "provider": "Osmosis",
         "url": "https://www.osmosis.org/",
-        "description": "محتوى مجاني (وبعضه مدفوع) لتبسيط مواد الطب الأساسية زي التشريح والفارماكولوجي."
+        "access": "تجربة مجانية",
+        "description": "منصة مدفوعة باشتراك، فيها فترة تجربة قصيرة، بتبسّط مواد الطب الأساسية زي التشريح والفارماكولوجي بفيديوهات ورسومات."
       },
       {
         "title": "قناة Ninja Nerd",
@@ -101,6 +102,7 @@
         "title": "Google UX Design (المساق التعريفي)",
         "provider": "Coursera",
         "url": "https://www.coursera.org/professional-certificates/google-ux-design",
+        "access": "مساعدة مالية متاحة",
         "description": "مقدمة مجانية (مع خيار الاشتراك بالشهادة الكاملة) بمجال تصميم تجربة المستخدم."
       }
     ]

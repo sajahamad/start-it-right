@@ -35,5 +35,6 @@
 ## بيانات التخصصات (majors.json)
 
 - كل عنصر لازم يحافظ على نفس الحقول الموجودة حالياً (id, name, faculty, track, duration, admission, subjectsY1, skillsNeeded, skillsToLearnNow, careers, relatedMajors, studentQuote) — لا تحذفي حقل موجود ولا تغيّري اسمه بدون ما تحدّثي كل مكان بيستخدمه.
-- أي معدل قبول لسه مش مؤكد رسمياً لازم يكون معه `"verified": false` بعنصره جوا admission — هاد بيتحكم بظهور تنبيه "معدل تقريبي" تلقائياً بالواجهة (شوفي src/utils/majors.js → gpaSummary).
+- كل عنصر admission فيه `minGpaMale` (معدل الطلاب) و`minGpaFemale` (معدل الطالبات) — مش حد أدنى وأعلى. لو المعدل بيختلف حسب الفرع بدل الجنس، العنصر فيه `ratesByTrack` (مثال `{"علمي": 70, "أدبي": 80}`) بدل الحقلين، و`femaleOnly: true` للتخصصات اللي للطالبات بس. الحساب والعرض بـ src/utils/majors.js (entryRates, gpaBounds, rateSummary) وsrc/utils/format.js.
+- أي معدل قبول لسه مش مؤكد رسمياً لازم يكون معه `"verified": false` بعنصره جوا admission (بيتحدد بـ UNVERIFIED بـ scripts/build_majors.py) — هاد بيعرض شارة "تقريبي" جنب الجامعة بجدول التخصص وبالمقارنة.
 - 3 حقول اختيارية لصفحة `/compare` — `difficultyScore` (رقم 1-10)، `marketDemand` ({level, description})، `coreSubjects` (قائمة نصوص) — موثّقة بتفصيل بأعلى `scripts/build_majors.py`. ما تضيفيهاش لتخصص إلا لما يكون فيه مصدر بشري موثوق لهاد التخصص بالذات؛ لو التخصص ما معه الحقل، لازم الواجهة تعرضه كـ"قريباً" مش تختلق قيمة.

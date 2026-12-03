@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import CompareBar from '../components/CompareBar.jsx';
 import FilterPills from '../components/FilterPills.jsx';
@@ -10,6 +10,8 @@ import { formatArabicCount } from '../utils/format.js';
 import { filterMajors, getTracks, sortMajors } from '../utils/majors.js';
 import PageMeta from '../components/PageMeta.jsx';
 
+const URL_SYNC_DELAY_MS = 250;
+
 const SORT_OPTIONS = [
   { value: 'gpa-desc', label: 'حسب معدل القبول (الأعلى أولاً)' },
   { value: 'gpa-asc', label: 'حسب معدل القبول (الأقل أولاً)' },
@@ -19,13 +21,38 @@ const SORT_OPTIONS = [
 
 function Majors() {
   const [searchParams, setSearchParams] = useSearchParams();
-  // نص البحث محفوظ بالرابط (?q=...) عشان البحث من الهيدر يعبّي الحقل، والرابط ينشارك
-  const search = searchParams.get('q') ?? '';
+  const queryParam = searchParams.get('q') ?? '';
+
+  // الحقل state محلي (الكتابة السريعة ما بتضيّع حروف)، والرابط ?q= بيتحدّث بعد ما يوقف
+  // المستخدم عن الكتابة. لو ?q تغيّر من برا (بحث الهيدر)، بنعبّي الحقل فيه.
+  const [search, setSearch] = useState(queryParam);
+  const [seenQueryParam, setSeenQueryParam] = useState(queryParam); // آخر قيمة شفناها بالرابط
+  const [writtenQuery, setWrittenQuery] = useState(queryParam); // آخر قيمة كتبناها إحنا بالرابط
+  if (queryParam !== seenQueryParam) {
+    setSeenQueryParam(queryParam);
+    // تغيير من برا (مش من كتابتنا) → بنعبّي الحقل فيه
+    if (queryParam !== writtenQuery) {
+      setWrittenQuery(queryParam);
+      setSearch(queryParam);
+    }
+  }
+
+  useEffect(() => {
+    if (search === writtenQuery) return undefined;
+    const timer = setTimeout(() => {
+      setWrittenQuery(search);
+      setSearchParams(search ? { q: search } : {}, { replace: true });
+    }, URL_SYNC_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [search, writtenQuery, setSearchParams]);
+
+  // الفلترة على نسخة مؤجلة من النص عشان الحقل يضل سريع والقائمة تلحقه
+  const deferredSearch = useDeferredValue(search);
   const [track, setTrack] = useState('');
   const [sortKey, setSortKey] = useState('gpa-desc');
 
   function handleSearchChange(value) {
-    setSearchParams(value ? { q: value } : {}, { replace: true });
+    setSearch(value);
   }
 
   const trackOptions = useMemo(
@@ -33,9 +60,9 @@ function Majors() {
     [],
   );
   const filtered = useMemo(() => {
-    const matched = filterMajors(majors, { search, track });
+    const matched = filterMajors(majors, { search: deferredSearch, track });
     return sortMajors(matched, sortKey);
-  }, [search, track, sortKey]);
+  }, [deferredSearch, track, sortKey]);
 
   function resetFilters() {
     handleSearchChange('');

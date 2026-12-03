@@ -16,7 +16,7 @@ function CompareBar() {
       <Link
         to="/compare"
         aria-label={`افتح المقارنة (${countLabel})`}
-        className="fixed bottom-4 left-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-ink text-white shadow-lg transition hover:bg-ink/90 sm:hidden print:hidden"
+        className="fixed bottom-4 left-4 z-30 flex aspect-square h-14 w-14 shrink-0 items-center justify-center rounded-[9999px] bg-ink text-white shadow-lg transition hover:bg-ink/90 sm:hidden print:hidden"
       >
         <Scale className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
         <span className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold ring-2 ring-white">

@@ -1,36 +1,37 @@
+import { entryDisplay, majorDisplay } from './majors.js';
+
 // معدلات القبول: الرقمين بـ admission هم معدل الطلاب ومعدل الطالبات (مش نطاق)،
-// أو معدل لكل فرع (ratesByTrack) لما المعدل بيختلف حسب الفرع.
+// أو معدل لكل فرع (ratesByTrack). الشكل { prefix, parts } بيجي من majors.js.
 
-export function formatGenderRates({ male, female }) {
-  if (male == null) return `طالبات ${female}%`;
-  if (female == null || male === female) return `${male}%`;
-  return `طلاب ${male}% · طالبات ${female}%`;
+export function formatRatePart({ label, value }) {
+  return label ? `${label} ${value}%` : `${value}%`;
 }
 
-export function formatTrackRates(byTrack) {
-  return Object.entries(byTrack)
-    .map(([track, rate]) => `${track} ${rate}%`)
-    .join(' · ');
+// نص عادي (للوصف والعناوين). بالواجهة استخدم <RateText> عشان كل زوج ما ينكسر.
+export function formatRateDisplay({ prefix, parts }) {
+  const text = parts.map(formatRatePart).join(' · ');
+  return prefix ? `${prefix}: ${text}` : text;
 }
 
-// نص معدل عنصر admission واحد (جامعة وحدة)
 export function formatEntryRates(entry) {
-  if (entry.ratesByTrack) {
-    const text = formatTrackRates(entry.ratesByTrack);
-    return entry.femaleOnly ? `طالبات فقط: ${text}` : text;
-  }
-  if (entry.femaleOnly) return `طالبات فقط: ${entry.minGpaFemale}%`;
-  return formatGenderRates({ male: entry.minGpaMale, female: entry.minGpaFemale });
+  return formatRateDisplay(entryDisplay(entry));
 }
 
-// نص ملخص المعدل للتخصص كامل (ناتج rateSummary)
-export function formatRateSummary(summary) {
-  if (summary.kind === 'track') {
-    const text = formatTrackRates(summary.byTrack);
-    return summary.femaleOnly ? `طالبات فقط: ${text}` : text;
-  }
-  if (summary.male == null) return `طالبات فقط: ${summary.female}%`;
-  return formatGenderRates(summary);
+export function formatMajorRates(major) {
+  return formatRateDisplay(majorDisplay(major));
+}
+
+// ربط اسم بحرف الجر "ب": "بالجامعة الإسلامية بغزة"، "بجامعة الأزهر".
+// لو أكتر من اسم: "بالجامعة الإسلامية بغزة وجامعة الأزهر".
+export function withBi(names) {
+  const list = Array.isArray(names) ? names : [names];
+  return `ب${list.join(' و')}`;
+}
+
+// قائمة أسماء بالعربي: "أ"، "أ وب"، "أ، ب وج"
+export function joinArabic(names) {
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join('، ')} و${names[names.length - 1]}`;
 }
 
 // أدنى وأعلى معدل بين مجموعة تخصصات (صفحة الجامعات). بدون "من … إلى" عشان ما

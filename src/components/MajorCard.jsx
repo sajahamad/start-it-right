@@ -1,12 +1,20 @@
 import { Building2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { formatRateSummary } from '../utils/format.js';
-import { getMajorUniversities, rateSummary, trackLabel } from '../utils/majors.js';
+import { entryDisplay, getMajorUniversities, majorDisplay, trackLabel } from '../utils/majors.js';
+import { universitySlug } from '../utils/universities.js';
+import ApproxBadge from './ApproxBadge.jsx';
 import CompareToggle from './CompareToggle.jsx';
+import RateText from './RateText.jsx';
 
-function MajorCard({ major, showCompareToggle = false }) {
+// universityId (اختياري): بصفحة الجامعة بنعرض معدل هاي الجامعة بس بدل ملخص كل الجامعات
+function MajorCard({ major, showCompareToggle = false, universityId }) {
   const universities = getMajorUniversities(major);
-  const summary = rateSummary(major);
+  const universityEntry = universityId
+    ? major.admission.find((entry) => universitySlug(entry.university) === universityId)
+    : undefined;
+  const display = universityEntry ? entryDisplay(universityEntry) : majorDisplay(major);
+  const isApproximate = universityEntry ? universityEntry.verified === false : false;
+  const showVaries = !universityEntry && display.varies;
 
   return (
     <div className="relative flex h-full flex-col gap-3.5 rounded-2xl border border-border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
@@ -31,8 +39,11 @@ function MajorCard({ major, showCompareToggle = false }) {
         </div>
         <div>
           <dt className="mb-1 text-xs text-muted">معدل القبول</dt>
-          <dd className="m-0 text-[15px] font-bold text-ink">{formatRateSummary(summary)}</dd>
-          {summary.varies && <dd className="m-0 mt-0.5 text-xs text-muted">أقل معدل، بيختلف حسب الجامعة</dd>}
+          <dd className="m-0 text-[15px] font-bold text-ink">
+            <RateText display={display} />
+            {isApproximate && <ApproxBadge />}
+          </dd>
+          {showVaries && <dd className="m-0 mt-0.5 text-xs text-muted">أقل معدل، بيختلف حسب الجامعة</dd>}
         </div>
       </dl>
 

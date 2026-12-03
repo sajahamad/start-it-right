@@ -49,6 +49,71 @@ export function rateSummary(major) {
   return { kind: 'gender', male, female, varies, approximate };
 }
 
+// ── شكل عرض المعدل الموحّد ──────────────────────────────────────────────────
+// { prefix, parts: [{ label, value }] } — label فاضية لما بنعرض رقم واحد.
+// نفس الشكل بيستخدمه العرض (RateText / formatRateDisplay) والترتيب (majorSortValues)،
+// عشان الترتيب يطابق الرقم المعروض على البطاقة بالضبط.
+
+function genderDisplay(male, female) {
+  if (male == null) return { prefix: 'طالبات فقط', parts: [{ label: '', value: female }] };
+  if (female == null || male === female) return { prefix: '', parts: [{ label: '', value: male }] };
+  return {
+    prefix: '',
+    parts: [
+      { label: 'طلاب', value: male },
+      { label: 'طالبات', value: female },
+    ],
+  };
+}
+
+function trackDisplay(byTrack, femaleOnly) {
+  return {
+    prefix: femaleOnly ? 'طالبات فقط' : '',
+    parts: Object.entries(byTrack).map(([track, value]) => ({ label: track, value })),
+  };
+}
+
+// معدل جامعة وحدة (عنصر admission واحد)
+export function entryDisplay(entry) {
+  if (entry.ratesByTrack) return trackDisplay(entry.ratesByTrack, entry.femaleOnly);
+  if (entry.femaleOnly) return genderDisplay(null, entry.minGpaFemale);
+  return genderDisplay(entry.minGpaMale, entry.minGpaFemale);
+}
+
+// المعدل المعروض على بطاقة التخصص (أقل معدل للطلاب والطالبات بين الجامعات)
+export function majorDisplay(major) {
+  const summary = rateSummary(major);
+  const display =
+    summary.kind === 'track'
+      ? trackDisplay(summary.byTrack, summary.femaleOnly)
+      : genderDisplay(summary.male, summary.female);
+  return { ...display, varies: summary.varies, approximate: summary.approximate };
+}
+
+export function displayValues(display) {
+  return display.parts.map((part) => part.value);
+}
+
+export function majorSortValues(major) {
+  return displayValues(majorDisplay(major));
+}
+
+// المعدل لجامعة معينة (بصفحة الجامعة) — undefined لو التخصص مش موجود فيها
+export function findEntryForUniversity(major, universityName) {
+  return major.admission.find((entry) => entry.university === universityName);
+}
+
+// في جامعة وحدة على الأقل معدل الطلاب فيها غير معدل الطالبات (مش حسب الفرع ومش طالبات فقط)
+export function hasGenderDifference(entries) {
+  return entries.some(
+    (entry) =>
+      !entry.femaleOnly &&
+      !entry.ratesByTrack &&
+      entry.minGpaMale != null &&
+      entry.minGpaMale !== entry.minGpaFemale,
+  );
+}
+
 export function getMajorById(majors, id) {
   return majors.find((major) => major.id === id);
 }
@@ -93,14 +158,14 @@ export function getMajorUniversities(major) {
   return [...new Set(major.admission.map((entry) => entry.university))];
 }
 
-// ترتيب المعدل: المفتاح الأساسي هو أعلى رقم بين معدلات التخصص (طلاب أو طالبات)،
-// ولو تساووا بنرتب حسب أقل رقم بنفس الاتجاه، وبعدين أبجدياً عشان الترتيب يضل ثابت.
+// ترتيب المعدل: بيستخدم نفس الأرقام المعروضة على البطاقة (majorSortValues).
+// المفتاح الأساسي أعلى رقم معروض، ولو تساووا أقل رقم معروض، وبعدين أبجدياً.
 function compareByGpa(a, b, direction) {
-  const gpaA = gpaBounds(a);
-  const gpaB = gpaBounds(b);
+  const valuesA = majorSortValues(a);
+  const valuesB = majorSortValues(b);
   return (
-    direction * (gpaA.max - gpaB.max) ||
-    direction * (gpaA.min - gpaB.min) ||
+    direction * (Math.max(...valuesA) - Math.max(...valuesB)) ||
+    direction * (Math.min(...valuesA) - Math.min(...valuesB)) ||
     a.name.localeCompare(b.name, 'ar')
   );
 }

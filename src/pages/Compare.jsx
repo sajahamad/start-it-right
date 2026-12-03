@@ -5,7 +5,8 @@ import PageMeta from '../components/PageMeta.jsx';
 import SectionHeader from '../components/SectionHeader.jsx';
 import ApproxBadge from '../components/ApproxBadge.jsx';
 import RatesNote from '../components/RatesNote.jsx';
-import { formatEntryRates, formatFeeRange, formatRateSummary } from '../utils/format.js';
+import RateText from '../components/RateText.jsx';
+import { formatEntryRates, formatFeeRange, joinArabic, withBi } from '../utils/format.js';
 import { useCompare } from '../context/CompareContext.jsx';
 import majors from '../data/majors.json';
 import {
@@ -14,9 +15,10 @@ import {
   getFeeRange,
   getMajorById,
   getMajorUniversities,
+  entryDisplay,
   entryRates,
   gpaBounds,
-  rateSummary,
+  majorDisplay,
   trackLabel,
 } from '../utils/majors.js';
 
@@ -77,14 +79,16 @@ function Compare() {
     return pool.filter((major) => !selectedIds.includes(major.id)).slice(0, SUGGESTION_COUNT);
   }, [query, selectedIds]);
 
-  const bestGpaId =
-    selectedMajors.length > 1
-      ? selectedMajors.reduce((best, m) => (gpaBounds(m).max > gpaBounds(best).max ? m : best)).id
-      : null;
-  const shortestDurationId =
-    selectedMajors.length > 1
-      ? selectedMajors.reduce((best, m) => (durationYears(m) < durationYears(best) ? m : best)).id
-      : null;
+  // كل التخصصات اللي عندها أعلى قيمة (ممكن أكتر من واحد لو متساويين)
+  function idsWithBest(list, valueOf, pickLowest = false) {
+    if (list.length < 2) return [];
+    const values = list.map(valueOf);
+    const best = pickLowest ? Math.min(...values) : Math.max(...values);
+    return list.filter((_, index) => values[index] === best).map((major) => major.id);
+  }
+
+  const bestGpaIds = idsWithBest(selectedMajors, (major) => gpaBounds(major).max);
+  const shortestDurationIds = idsWithBest(selectedMajors, durationYears, true);
   const feeEntries = selectedMajors
     .map((m) => ({ id: m.id, range: getFeeRange(m) }))
     .filter((entry) => entry.range);
@@ -94,19 +98,25 @@ function Compare() {
       : null;
 
   const summaryLines = [];
-  if (bestGpaId) {
-    const major = getMajorById(majors, bestGpaId);
-    // الجامعة اللي فيها أعلى معدل لهاد التخصص، مع رقمي الطلاب والطالبات
-    const topEntry = major.admission.reduce((best, entry) =>
-      Math.max(...entryRates(entry)) > Math.max(...entryRates(best)) ? entry : best,
-    );
-    summaryLines.push(
-      `أعلى معدل قبول مطلوب بين المقارنة: ${major.name} (${formatEntryRates(topEntry)} بـ${topEntry.university}).`,
-    );
+  if (bestGpaIds.length > 0) {
+    const parts = bestGpaIds.map((id) => {
+      const major = getMajorById(majors, id);
+      // كل الجامعات اللي فيها أعلى معدل لهاد التخصص، مع رقمي الطلاب والطالبات
+      const top = Math.max(...major.admission.flatMap(entryRates));
+      const topEntries = major.admission.filter((entry) => Math.max(...entryRates(entry)) === top);
+      const rateTexts = [...new Set(topEntries.map(formatEntryRates))];
+      const universities = withBi(topEntries.map((entry) => entry.university));
+      return rateTexts.length === 1
+        ? `${major.name} (${rateTexts[0]} ${universities})`
+        : `${major.name} (${topEntries.map((entry) => `${formatEntryRates(entry)} ${withBi(entry.university)}`).join('، ')})`;
+    });
+    summaryLines.push(`أعلى معدل قبول مطلوب بين المقارنة: ${parts.join('، ')}.`);
   }
-  if (shortestDurationId) {
-    const major = getMajorById(majors, shortestDurationId);
-    summaryLines.push(`أقصر مدة دراسة: ${major.name} (${major.duration}).`);
+  if (shortestDurationIds.length > 0) {
+    const shortest = shortestDurationIds.map((id) => getMajorById(majors, id));
+    summaryLines.push(
+      `أقصر مدة دراسة: ${joinArabic(shortest.map((major) => major.name))} (${shortest[0].duration}).`,
+    );
   }
   if (cheapestFeeId) {
     const major = getMajorById(majors, cheapestFeeId);
@@ -156,7 +166,9 @@ function Compare() {
                   <p className="m-0 text-sm text-muted">{major.faculty}</p>
                   <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-sm">
                     <span className="text-muted">{major.duration}</span>
-                    <span className="font-bold text-primary">{formatRateSummary(rateSummary(major))}</span>
+                    <span className="text-left font-bold text-primary">
+                      <RateText display={majorDisplay(major)} />
+                    </span>
                   </div>
                 </div>
               );
@@ -230,7 +242,7 @@ function Compare() {
                     label="مدة الدراسة"
                     rowMajors={selectedMajors}
                     render={(major) => (
-                      <span className={major.id === shortestDurationId ? 'font-bold text-primary' : ''}>
+                      <span className={shortestDurationIds.includes(major.id) ? 'font-bold text-primary' : ''}>
                         {major.duration}
                       </span>
                     )}
@@ -239,11 +251,11 @@ function Compare() {
                     label="معدل القبول"
                     rowMajors={selectedMajors}
                     render={(major) => (
-                      <ul className={`flex flex-col gap-1.5 text-sm ${major.id === bestGpaId ? 'font-bold text-primary' : ''}`}>
+                      <ul className={`flex flex-col gap-1.5 text-sm ${bestGpaIds.includes(major.id) ? 'font-bold text-primary' : ''}`}>
                         {major.admission.map((entry) => (
                           <li key={entry.university}>
                             <span className="block text-xs font-normal text-muted">{entry.university}</span>
-                            {formatEntryRates(entry)}
+                            <RateText display={entryDisplay(entry)} />
                             {entry.verified === false && <ApproxBadge />}
                           </li>
                         ))}

@@ -7,8 +7,9 @@ import CompareToggle from '../components/CompareToggle.jsx';
 import MajorCard from '../components/MajorCard.jsx';
 import RatesNote from '../components/RatesNote.jsx';
 import majors from '../data/majors.json';
-import { formatRateSummary, formatTrackRates } from '../utils/format.js';
-import { getMajorById, getMajorUniversities, getRelatedMajors, rateSummary, trackLabel } from '../utils/majors.js';
+import RateText from '../components/RateText.jsx';
+import { formatMajorRates } from '../utils/format.js';
+import { getMajorById, getMajorUniversities, entryDisplay, getRelatedMajors, trackLabel } from '../utils/majors.js';
 import { universitySlug } from '../utils/universities.js';
 import PageMeta from '../components/PageMeta.jsx';
 
@@ -20,9 +21,9 @@ function RateCells({ entry }) {
   if (entry.ratesByTrack) {
     return (
       <td colSpan={2} className={TD_CLASS}>
-        {formatTrackRates(entry.ratesByTrack)}
+        <RateText display={{ prefix: '', parts: entryDisplay(entry).parts }} />
         <span className="mr-1.5 text-xs text-muted">
-          {entry.femaleOnly ? '(للطالبات فقط، حسب الفرع)' : '(حسب الفرع، نفسه للطلاب والطالبات)'}
+          {entry.femaleOnly ? '(للطالبات فقط، حسب الفرع)' : '(حسب الفرع)'}
         </span>
       </td>
     );
@@ -55,7 +56,7 @@ function MajorDetail() {
   }
 
   const related = getRelatedMajors(majors, major);
-  const metaDescription = `معدل القبول في ${major.name}: ${formatRateSummary(rateSummary(major))} في ${getMajorUniversities(major).join(' و')}. مدة الدراسة ${major.duration}، المهارات المطلوبة وفرص العمل بعد التخرج.`;
+  const metaDescription = `معدل القبول في ${major.name}: ${formatMajorRates(major)} في ${getMajorUniversities(major).join(' و')}. مدة الدراسة ${major.duration}، المهارات المطلوبة وفرص العمل بعد التخرج.`;
 
   return (
     <>
